@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amoled">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prasna rain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Lexend:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fs: 21px;
+  --ff: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --ui: 'Inter', 'Segoe UI Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius: 16px;
+  --tr: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* AMOLED DARK MODE (DEFAULT) */
+:root, [data-theme="amoled"] {
+  --bg: #000000;
+  --surface: #0F0F12;
+  --elev: #18181D;
+  --hover: #23232B;
+  --ln: #27272F;
+  --ln-strong: #3B3B47;
+  --ink: #F4F4F6;
+  --sub: #A1A1AA;
+  --mut: #71717A;
+  --ac: #6366F1;
+  --ac-hover: #4F46E5;
+  --ac-soft: rgba(99, 102, 241, 0.16);
+  --ac-text: #818CF8;
+  --ac-ink: #FFFFFF;
+  --ok: #10B981;
+  --ok-soft: rgba(16, 185, 129, 0.16);
+  --ok-text: #34D399;
+  --ok-ink: #042016;
+  --no: #EF4444;
+  --no-soft: rgba(239, 68, 68, 0.16);
+  --no-text: #F87171;
+  --no-ink: #290707;
+  --wa: #F59E0B;
+  --wa-soft: rgba(245, 158, 11, 0.16);
+  --wa-text: #FBBF24;
+  --bm: #F59E0B;
+  --bm-soft: rgba(245, 158, 11, 0.18);
+  --blank-bg: rgba(99, 102, 241, 0.20);
+  --blank-ln: #818CF8;
+  --blank-ink: #C7D2FE;
+  --overlay: rgba(0, 0, 0, 0.78);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* SLATE DARK MODE */
+[data-theme="dark"] {
+  --bg: #0B0E14;
+  --surface: #121720;
+  --elev: #1A212E;
+  --hover: #242D3E;
+  --ln: #252E3F;
+  --ln-strong: #38465E;
+  --ink: #F1F5F9;
+  --sub: #94A3B8;
+  --mut: #64748B;
+  --ac: #6366F1;
+  --ac-hover: #4F46E5;
+  --ac-soft: rgba(99, 102, 241, 0.18);
+  --ac-text: #818CF8;
+  --ac-ink: #FFFFFF;
+  --ok: #10B981;
+  --ok-soft: rgba(16, 185, 129, 0.17);
+  --ok-text: #34D399;
+  --ok-ink: #042016;
+  --no: #EF4444;
+  --no-soft: rgba(239, 68, 68, 0.17);
+  --no-text: #F87171;
+  --no-ink: #290707;
+  --wa: #F59E0B;
+  --wa-soft: rgba(245, 158, 11, 0.17);
+  --wa-text: #FBBF24;
+  --bm: #F59E0B;
+  --bm-soft: rgba(245, 158, 11, 0.18);
+  --blank-bg: rgba(99, 102, 241, 0.22);
+  --blank-ln: #818CF8;
+  --blank-ink: #C7D2FE;
+  --overlay: rgba(5, 8, 15, 0.75);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* HIGH-CONTRAST ACADEMIC LIGHT MODE */
+[data-theme="light"] {
+  --bg: #F1F5F9;
+  --surface: #FFFFFF;
+  --elev: #F8FAFC;
+  --hover: #E2E8F0;
+  --ln: #CBD5E1;
+  --ln-strong: #94A3B8;
+  --ink: #09090B;
+  --sub: #334155;
+  --mut: #64748B;
+  --ac: #4338CA;
+  --ac-hover: #3730A3;
+  --ac-soft: #E0E7FF;
+  --ac-text: #3730A3;
+  --ac-ink: #FFFFFF;
+  --ok: #059669;
+  --ok-soft: #D1FAE5;
+  --ok-text: #065F46;
+  --ok-ink: #FFFFFF;
+  --no: #DC2626;
+  --no-soft: #FEE2E2;
+  --no-text: #991B1B;
+  --no-ink: #FFFFFF;
+  --wa: #D97706;
+  --wa-soft: #FEF3C7;
+  --wa-text: #92400E;
+  --bm: #D97706;
+  --bm-soft: #FEF3C7;
+  --blank-bg: #E0E7FF;
+  --blank-ln: #3730A3;
+  --blank-ink: #1E1B4B;
+  --overlay: rgba(15, 23, 42, 0.55);
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "kern" 1, "liga" 1;
+  transition: background var(--tr), color var(--tr);
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ln-strong); border-radius: 99px; }
+
+/* SHELL LAYOUT */
+#app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top);
+}
+body.mobile #app { max-width: 560px; }
+body.desk #app { max-width: none; flex-direction: row; overflow: hidden; }
+
+/* DESKTOP SIDEBAR */
+#sidebar { display: none; }
+body.desk #sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 266px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--ln);
+  padding: 20px 14px;
+  gap: 8px;
+}
+body.desk #sidebar.hide { display: none; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 16px;
+  border-bottom: 1px solid var(--ln);
+  margin-bottom: 6px;
+}
+.brand-logo {
+  width: 36px; height: 36px;
+  border-radius: 11px;
+  background: var(--ac);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  flex-shrink: 0;
+}
+.brand-name { font: 700 17px/1.1 var(--ui); letter-spacing: -0.025em; }
+.brand-sub { font: 600 10px/1.2 var(--mono); letter-spacing: 0.08em; color: var(--mut); text-transform: uppercase; margin-top: 2px; }
+
+.snav { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.snav button {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; text-align: left;
+  padding: 12px 14px; border-radius: 13px;
+  border: 1px solid transparent; background: transparent;
+  color: var(--sub); font: 600 14.5px var(--ui);
+  cursor: pointer; transition: all 0.16s ease;
+}
+.snav-lbl { display: inline-flex; align-items: center; gap: 12px; }
+.nav-ico { width: 22px; height: 22px; flex-shrink: 0; stroke-width: 2; }
+.snav button:hover { background: var(--elev); color: var(--ink); }
+.snav button.on { background: var(--ac); color: #fff; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3); }
+.snav button.on .pill-cnt { background: rgba(255,255,255,0.22); color: #fff; }
+.pill-cnt {
+  font: 700 11px/1 var(--mono);
+  padding: 3px 7px; border-radius: 99px;
+  background: var(--elev); color: var(--sub);
+}
+.pill-cnt.due { background: var(--no-soft); color: var(--no-text); }
+.sfoot { border-top: 1px solid var(--ln); padding-top: 12px; display: grid; gap: 8px; }
+
+/* GLOWING TELEGRAM BUTTON / CARD */
+.tg-glow {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
+  color: #ffffff !important;
+  border: 1px solid rgba(125, 211, 252, 0.6);
+  border-radius: 12px;
+  padding: 11px 16px;
+  font: 700 14px/1.2 var(--ui);
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(42, 171, 238, 0.48), 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.15s ease;
+  animation: tgPulse 2.8s ease-in-out infinite;
+}
+.tg-glow:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 0 26px rgba(42, 171, 238, 0.72), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+.tg-glow:active { transform: scale(0.97); }
+.tg-glow.sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+@keyframes tgPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(42, 171, 238, 0.42), 0 4px 12px rgba(0, 0, 0, 0.25); }
+  50% { box-shadow: 0 0 24px rgba(42, 171, 238, 0.72), 0 4px 14px rgba(0, 0, 0, 0.3); }
+}
+.tg-card {
+  background: linear-gradient(135deg, rgba(42, 171, 238, 0.14), rgba(99, 102, 241, 0.08));
+  border: 1.5px solid rgba(42, 171, 238, 0.48);
+  box-shadow: 0 0 22px rgba(42, 171, 238, 0.16);
+}
+
+/* MOBILE TOPBAR & BOTTOM NAV */
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--ln);
+  flex-shrink: 0;
+}
+body.desk #topbar { display: none; }
+#topbar.hide { display: none; }
+
+#nv {
+  display: flex;
+  border-top: 1px solid var(--ln);
+  background: var(--surface);
+  padding-bottom: env(safe-area-inset-bottom);
+  flex-shrink: 0;
+}
+body.desk #nv { display: none !important; }
+#nv button {
+  flex: 1; padding: 9px 2px 10px;
+  background: none; border: 0; color: var(--mut);
+  font: 600 11px var(--ui); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  position: relative; transition: color 0.15s ease;
+}
+#nv button .nav-ico { width: 23px; height: 23px; }
+#nv button.on { color: var(--ac-text); }
+#nv button.on::before {
+  content: ""; position: absolute; top: 0; left: 20%; right: 20%; height: 2.5px;
+  background: var(--ac); border-radius: 0 0 4px 4px;
+}
+.mob-dot {
+  position: absolute; top: 5px; right: calc(50% - 19px);
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 99px; background: var(--no); color: #fff;
+  font: 700 10px/16px var(--mono); text-align: center;
+}
+.mob-dot.bm { background: var(--wa); color: #111; }
+
+/* MAIN AREA */
+main { flex: 1; overflow: auto; padding: 14px; width: 100%; }
+body.desk main { padding: 26px 34px; }
+main.nq { overflow: hidden; padding: 10px 12px; }
+body.desk main.nq { padding: 18px 28px; }
+
+/* TYPOGRAPHY */
+h2 { font: 700 24px/1.2 var(--ui); letter-spacing: -0.025em; margin: 0 0 12px; }
+h3 { font: 700 15.5px/1.3 var(--ui); letter-spacing: -0.01em; margin: 0 0 8px; }
+small { display: block; font-size: 12.5px; }
+.sub { color: var(--sub); }
+.mut { color: var(--mut); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+p { margin: 4px 0 8px; }
+
+/* CARDS & GRIDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--ln);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+  transition: background var(--tr), border-color var(--tr);
+}
+body.desk .dgrid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+body.desk .dgrid3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+body.desk .tiles { grid-template-columns: repeat(4, 1fr); }
+.tiles .card { margin: 0; text-align: center; padding: 16px 10px; }
+.tiles b { font: 700 24px/1.2 var(--mono); display: block; margin-bottom: 4px; }
+
+/* BADGES */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 4px 8px; border-radius: 7px;
+  background: var(--elev); color: var(--sub); border: 1px solid var(--ln);
+}
+.tag.ac { background: var(--ac-soft); color: var(--ac-text); border-color: transparent; }
+.tag.ok { background: var(--ok-soft); color: var(--ok-text); border-color: transparent; }
+.tag.no { background: var(--no-soft); color: var(--no-text); border-color: transparent; }
+.tag.wa { background: var(--wa-soft); color: var(--wa-text); border-color: transparent; }
+
+/* BLANK PILL */
+.blank-pill {
+  display: inline-block; min-width: 4.5ch;
+  padding: 0 8px; margin: 0 2px;
+  border-bottom: 2.5px solid var(--blank-ln);
+  background: var(--blank-bg);
+  border-radius: 6px 6px 2px 2px;
+  color: var(--blank-ink);
+  font: 700 0.78em var(--mono);
+  text-align: center; letter-spacing: 0.06em;
+}
+
+/* BUTTONS & INPUTS */
+button, input, select, textarea { font: inherit; color: inherit; }
+.b {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid var(--ln-strong);
+  background: var(--elev); color: var(--ink);
+  border-radius: 12px; padding: 10px 14px;
+  font: 600 14px/1.2 var(--ui); cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+  user-select: none; text-decoration: none;
+}
+.b:hover:not(:disabled) { background: var(--hover); }
+.b:active:not(:disabled) { transform: scale(0.97); }
+.b.p { background: var(--ac); color: #fff; border-color: var(--ac); box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25); }
+.b.p:hover:not(:disabled) { background: var(--ac-hover); border-color: var(--ac-hover); }
+.b.ok { background: var(--ok-soft); color: var(--ok-text); border-color: rgba(16, 185, 129, 0.45); }
+.b.ok:hover:not(:disabled) { background: var(--ok); color: var(--ok-ink); }
+.b.no { background: var(--no-soft); color: var(--no-text); border-color: rgba(239, 68, 68, 0.45); }
+.b.no:hover:not(:disabled) { background: var(--no); color: #fff; }
+.b.wa { background: var(--wa-soft); color: var(--wa-text); border-color: rgba(245, 158, 11, 0.45); }
+.b.wa:hover:not(:disabled) { background: var(--wa); color: #111; }
+.b.bm-on { background: var(--bm-soft); color: var(--wa-text); border-color: var(--bm); }
+.b.sm { padding: 7px 11px; font-size: 13px; border-radius: 10px; }
+.b.xs { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+.b.big { padding: 14px 16px; font-size: 15px; }
+.b:disabled { opacity: 0.4; cursor: not-allowed; }
+
+input:not([type=checkbox]):not([type=radio]), select, textarea {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid var(--ln-strong); border-radius: 11px;
+  background: var(--elev); color: var(--ink); margin: 4px 0; outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus {
+  border-color: var(--ac); box-shadow: 0 0 0 3px var(--ac-soft);
+}
+.row { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+.row > * { flex: 1; }
+
+/* TABS & SELECTION TRAY */
+.tabs { display: flex; gap: 7px; overflow-x: auto; margin-bottom: 10px; padding-bottom: 2px; }
+.tabs .b { flex: none; padding: 8px 14px; border-radius: 999px; }
+.tabs .on { background: var(--ac); color: #fff; border-color: var(--ac); }
+
+.sel-tray {
+  background: var(--surface); border: 1px solid var(--ln);
+  border-radius: 13px; padding: 10px 12px; margin-bottom: 12px;
+}
+.sel-tray-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12.5px; font-weight: 700; color: var(--sub); }
+.pill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--ac-soft); color: var(--ac-text);
+  padding: 5px 10px; border-radius: 999px; font: 600 12.5px var(--ui);
+}
+.pill button { background: none; border: 0; color: inherit; cursor: pointer; font-weight: 700; padding: 0 2px; }
+
+/* PAUSED BANNER */
+.pause-banner {
+  background: var(--surface);
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+
+/* CHAPTER CARDS & OPTIONS */
+.ch, .op { display: flex; gap: 11px; align-items: center; cursor: pointer; padding: 12px 14px; margin: 0 0 8px; }
+.ch.checked { border-color: var(--ac); background: var(--ac-soft); }
+.op { padding: 8px 2px; margin: 0; }
+.ch input, .op input { width: 18px; height: 18px; flex: none; accent-color: var(--ac); cursor: pointer; }
+.sticky { position: sticky; bottom: 0; padding: 10px 0 4px; background: linear-gradient(to top, var(--bg) 75%, transparent); }
+.sticky .b { width: 100%; }
+body.desk .sticky .b { max-width: 380px; }
+
+.qrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--ln); }
+.qrow:last-child { border-bottom: 0; }
+.qrow input[type=number] { width: 82px; flex: none; text-align: center; margin: 0; padding: 7px; }
+
+/* QUIZ LAYOUT */
+.qz-wrap { height: 100%; display: flex; gap: 16px; overflow: hidden; }
+.qz { height: 100%; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.qt {
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  background: var(--surface); border: 1px solid var(--ln);
+  border-radius: 13px; padding: 8px 10px; flex-shrink: 0;
+}
+.qt-group { display: flex; align-items: center; gap: 6px; }
+.bar { height: 4px; background: var(--elev); border-radius: 99px; overflow: hidden; flex-shrink: 0; }
+.bar i { display: block; height: 100%; background: var(--ac); border-radius: 99px; transition: width var(--tr); }
+
+.qc {
+  flex: 1; overflow: auto; margin: 0;
+  display: flex; flex-direction: column;
+  padding: 18px 20px;
+}
+body.desk .qc { padding: 28px 34px; }
+.qc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.q {
+  font: 500 var(--fs)/1.6 var(--ff);
+  letter-spacing: -0.01em;
+  white-space: pre-wrap;
+  margin: 4px 0 14px;
+}
+.rv {
+  border-top: 1px solid var(--ln);
+  margin-top: 10px; padding-top: 14px;
+  animation: revealIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.rv-ans {
+  display: inline-block; padding: 6px 12px; border-radius: 9px;
+  background: var(--ok-soft); color: var(--ok-text);
+  font: 700 15px var(--ui);
+}
+.rv p { font: calc(var(--fs) - 3px)/1.55 var(--ff); white-space: pre-wrap; color: var(--sub); }
+.act { display: grid; gap: 8px; flex-shrink: 0; }
+.act .row { margin: 0; }
+
+/* QUESTION PALETTE */
+.pal-side { display: none; }
+body.desk .pal-side {
+  display: flex; flex-direction: column;
+  width: 280px; flex-shrink: 0;
+  background: var(--surface); border: 1px solid var(--ln);
+  border-radius: var(--radius); padding: 14px; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+body.desk .pal-side.closed { display: none; }
+.pal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 7px; overflow: auto; padding: 2px; align-content: start; }
+.ptile {
+  position: relative; height: 40px; border-radius: 10px;
+  border: 1px solid var(--ln-strong); background: var(--elev); color: var(--ink);
+  font: 600 13px var(--mono); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+.ptile:hover { transform: translateY(-1px); border-color: var(--ac); }
+.ptile.cur { border: 2px solid var(--ac); background: var(--ac-soft); color: var(--ac-text); }
+.ptile.r { background: var(--ok); color: var(--ok-ink); border-color: var(--ok); }
+.ptile.w { background: var(--no); color: #fff; border-color: var(--no); }
+.ptile.s { background: var(--wa-soft); color: var(--wa-text); border-color: var(--wa); }
+.ptile.cur.r, .ptile.cur.w, .ptile.cur.s { box-shadow: 0 0 0 2.5px var(--ac); }
+.ptile .pbm { position: absolute; top: 2px; right: 3px; font-size: 9px; color: var(--bm); line-height: 1; }
+.ptile.r .pbm, .ptile.w .pbm { color: #fff; }
+.pal-leg { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 11.5px; color: var(--sub); margin: 8px 0 12px; }
+.pal-leg span { display: inline-flex; align-items: center; gap: 5px; }
+.leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* MODALS & SHEETS */
+.modal-bg {
+  position: fixed; inset: 0; background: var(--overlay);
+  display: none; align-items: center; justify-content: center;
+  z-index: 60; padding: 16px; backdrop-filter: blur(4px);
+}
+.modal-bg.open { display: flex; animation: fadeIn 0.2s ease both; }
+.modal-bg.sheet { align-items: flex-end; padding: 0; }
+.modal-box {
+  width: 100%; max-width: 520px; max-height: 86dvh; overflow: auto;
+  background: var(--surface); border: 1px solid var(--ln);
+  border-radius: 18px; padding: 18px; box-shadow: var(--shadow);
+  animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.modal-bg.sheet .modal-box {
+  max-width: 560px; border-radius: 20px 20px 0 0; border-bottom: 0;
+}
+
+/* ERROR REVISIT & STARS */
+.star-1 { color: var(--wa-text); }
+.star-2 { color: #FACC15; background: rgba(250, 204, 21, 0.14); border-color: rgba(250, 204, 21, 0.45) !important; }
+.star-3 { color: #FB923C; background: rgba(251, 146, 60, 0.16); border-color: rgba(251, 146, 60, 0.5) !important; }
+.star-4 { color: var(--no-text); background: var(--no-soft); border-color: rgba(239, 68, 68, 0.55) !important; }
+
+.phase-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+body.desk .phase-grid { grid-template-columns: repeat(5, 1fr); }
+.phase-card {
+  background: var(--surface); border: 1px solid var(--ln); border-radius: 13px;
+  padding: 11px 12px; cursor: pointer; text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.phase-card:hover { border-color: var(--ac); }
+.phase-card.on { border-color: var(--ac); background: var(--ac-soft); }
+.phase-card b { font: 700 19px/1.2 var(--mono); display: block; margin-top: 3px; }
+
+.att-dots { display: inline-flex; gap: 2.5px; margin-left: 6px; vertical-align: middle; }
+.att-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--ln-strong); display: inline-block; }
+.att-dots i.ok { background: var(--ok); }
+.att-dots i.no { background: var(--no); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.chip {
+  border: 1px solid var(--ln-strong); background: var(--elev); color: var(--ink);
+  border-radius: 10px; padding: 6px 10px; font: 600 13px var(--ui);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.chip:hover { border-color: var(--ac); }
+.mb { height: 7px; border-radius: 99px; background: var(--elev); margin-top: 5px; overflow: hidden; }
+.mb i { display: block; height: 100%; background: var(--no); border-radius: 99px; }
+
+/* ANIMATIONS (0.28s) */
+@keyframes qNext { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes qPrev { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes qJump { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes revealIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bmPop { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@keyframes sheetUp { from { transform: translateY(28px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.anim-next { animation: qNext 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-prev { animation: qPrev 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-jump { animation: qJump 0.26s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.bm-pop { animation: bmPop 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+#toast {
+  position: fixed; left: 50%; bottom: 76px;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--ink); color: var(--bg);
+  padding: 10px 18px; border-radius: 999px;
+  font: 600 13px var(--ui); opacity: 0; pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  max-width: 90%; text-align: center; z-index: 99;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 920px) {
+  body.desk #sidebar { width: 220px; }
+  body.desk .pal-side { width: 230px; }
+  body.desk .dgrid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  body.desk #app { flex-direction: column; }
+  body.desk #sidebar { display: none; }
+  body.desk #topbar { display: flex; }
+  body.desk #nv { display: flex !important; }
+  body.desk .pal-side { display: none !important; }
+  body.desk main { padding: 14px; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar"></aside>
+  <header id="topbar"></header>
+  <main id="m"></main>
+  <nav id="nv"></nav>
+</div>
+<div id="palModal" class="modal-bg sheet" onclick="if(event.target===this)togglePal()"><div id="palSheet" class="modal-box"></div></div>
+<div id="modal" class="modal-bg" onclick="if(event.target===this)closeModal()"><div id="modalBox" class="modal-box"></div></div>
+<div id="toast"></div>
+<script>
+const ROLE = "user";
+const ADMIN = ROLE === "admin";
+const IS_DESK = ROLE === "desk" || ROLE === "admin";
+const DEMO_SEED = null;
+
+const TG_ADMIN_URL = "https://t.me/CNS_ANS";
+const TG_ERROR_GROUP_URL = "https://t.me/Soumya_talk_bot";
+
+document.body.classList.add(IS_DESK ? "desk" : "mobile");
+
+const $ = s => document.querySelector(s);
+const E = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtQ = (text, type) => {
+  const safe = E(text);
+  return type === "fib" ? safe.replace(/_{3,}|\[blank\]|\(blank\)/gi, '<span class="blank-pill">_____</span>') : safe;
+};
+
+/* PROFESSIONAL LARGE SVG ICONS */
+const ICONS = {
+  bolt: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+  home: `<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+  revisit: `<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>`,
+  bm: `<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+  stats: `<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>`,
+  more: `<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>`,
+  studio: `<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+  fixlog: `<svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+  tg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 3.22a1.1 1.1 0 0 0-1.15-.14L2.5 10.67a1.1 1.1 0 0 0 .08 2.06l4.42 1.46 1.72 5.45a1.1 1.1 0 0 0 1.8.48l2.58-2.42 4.62 3.43a1.1 1.1 0 0 0 1.72-.65l3.01-16.1a1.1 1.1 0 0 0-.51-1.16zM9.7 14.72l-.68 3.2-.99-3.13 8.95-6.64-7.28 6.57z"/></svg>`,
+  flag: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
+  edit: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`
+};
+
+const FF = [
+  "'Newsreader','Iowan Old Style','Palatino Linotype',Georgia,serif",
+  "'Inter','Segoe UI Variable',-apple-system,BlinkMacSystemFont,sans-serif",
+  "'Lexend','Segoe UI Variable',system-ui,sans-serif",
+  "Cambria,Charter,Georgia,serif"
+];
+const FN = ["Newsreader", "Inter Sans", "Lexend Focus", "Classic Book"];
+const THEMES = ["amoled", "dark", "light"];
+const THEME_LABELS = { amoled: "AMOLED", dark: "Dark", light: "Light" };
+
+const SR_DAYS = [1, 3, 7, 21];
+const SR_LABELS = ["Day 1", "Day 3", "Day 7", "Day 21"];
+const DAY_MS = 86400000;
+
+function hap(pattern) {
+  if (nativeVibrate(pattern)) return;
+  if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+    try { navigator.vibrate(pattern); } catch (e) {}
+  }
+}
+
+function copyText(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+function fallbackCopy(text, successMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); toast(successMsg); } catch (e) { toast("Please copy manually"); }
+  document.body.removeChild(ta);
+}
+
+let D = (() => { try { return JSON.parse(localStorage.rrq2); } catch (e) { return null; } })();
+if (!D) {
+  D = { ch: {}, st: {}, ses: [], paused: [], corrections: [], set: { ff: 0, fs: 21, theme: "amoled" }, seeded: false };
+}
+D.ch = D.ch || {};
+D.st = D.st || {};
+D.ses = D.ses || [];
+D.paused = D.paused || [];
+D.corrections = D.corrections || [];
+D.set = Object.assign({ ff: 0, fs: 21, theme: "amoled" }, D.set || {});
+if (D.set.ff >= FF.length) D.set.ff = 0;
+
+if (ADMIN && DEMO_SEED && !D.seeded && Object.keys(D.ch).length === 0) {
+  D.ch = JSON.parse(JSON.stringify(DEMO_SEED));
+  D.seeded = true;
+  try { localStorage.rrq2 = JSON.stringify(D); } catch (e) {}
+}
+
+const save = () => { try { localStorage.rrq2 = JSON.stringify(D); } catch (e) { toast("Storage is full"); } };
+
+let V = "home", Q = null;
+let S = {
+  sel: new Set(),
+  sub: "",
+  q: "",
+  f: {},
+  mode: "free",
+  n: 20,
+  m: 10,
+  perCh: {},
+  shuf: true,
+  ed: 0,
+  palOpen: IS_DESK,
+  palModal: false,
+  qAnim: "",
+  revSub: "ALL",
+  revPhase: "all",
+  pendingErr: null // loaded user error log in Admin Corrections
+};
+
+const TABS = ADMIN
+  ? [
+      ["home", "Practice", "home"],
+      ["revisit", "Error Revisit", "revisit"],
+      ["bm", "Bookmarks", "bm"],
+      ["stats", "Progress", "stats"],
+      ["more", "Corrections", "fixlog"],
+      ["studio", "Studio", "studio"]
+    ]
+  : [
+      ["home", "Practice", "home"],
+      ["revisit", "Error Revisit", "revisit"],
+      ["bm", "Bookmarks", "bm"],
+      ["stats", "Progress", "stats"],
+      ["more", "More", "more"]
+    ];
+
+const CH = () => Object.values(D.ch).sort((a, b) => a.code - b.code);
+const key = (c, q) => c.code + "." + q.id;
+const parts = c => [...new Set(c.qs.map(q => q.part))];
+const qn = (c, q) => c.qs.filter(x => x.part == q.part && x.id <= q.id).length;
+const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+const med = a => { a = [...a].sort((x, y) => x - y); let m = a.length >> 1; return a.length ? (a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2) : 0; };
+const savg = a => { if (!a.length) return 0; let c = 2.5 * med(a); return a.reduce((s, t) => s + Math.min(t, c), 0) / a.length; };
+const isBM = (code, qid) => !!(D.st[code + "." + qid] && D.st[code + "." + qid].bm);
+
+function ensureStat(k) {
+  let s = D.st[k];
+  if (!s) s = D.st[k] = { a: 0, r: 0, w: 0, s: 0, ts: [], last: "", bm: false, stage: 0, nextDue: 0, hist: [] };
+  if (s.stage === undefined) s.stage = 0;
+  if (s.nextDue === undefined) s.nextDue = s.w > 0 ? Date.now() : 0;
+  if (!Array.isArray(s.hist)) s.hist = [];
+  return s;
+}
+
+const bmCount = () => { let n = 0; CH().forEach(c => c.qs.forEach(q => { if (isBM(c.code, q.id)) n++; })); return n; };
+function isErrorActive(s) { return !!(s && s.w && s.stage < 4); }
+function isErrorDue(s) { return isErrorActive(s) && (!s.nextDue || Date.now() >= s.nextDue); }
+function dueErrorCount() {
+  let n = 0;
+  CH().forEach(c => c.qs.forEach(q => { if (isErrorDue(D.st[key(c, q)])) n++; }));
+  return n;
+}
+function starBadge(w) {
+  if (!w) return "";
+  let capped = Math.min(w, 4);
+  return `<span class="star-${capped}">${"★".repeat(capped) + (w > 4 ? "+" : "")}</span>`;
+}
+function starClass(w) { return w >= 4 ? "star-4" : w === 3 ? "star-3" : w === 2 ? "star-2" : "star-1"; }
+function dueLabel(s) {
+  if (!s.nextDue || Date.now() >= s.nextDue) return "Due Now";
+  return `In ${Math.ceil((s.nextDue - Date.now()) / DAY_MS)}d`;
+}
+
+function toast(m) {
+  let t = $("#toast");
+  t.textContent = m;
+  t.className = "show";
+  clearTimeout(toast.h);
+  toast.h = setTimeout(() => t.className = "", 2600);
+}
+function dl(n, b) {
+  if (IS_ANDROID) {
+    if (/\.json$/i.test(n)) {
+      b.text().then(t => {
+        const ok = window.PrasnaAndroid.saveFile(n, t);
+        toast(ok ? "Saved to Download/PrasnaRain/" + n : "Save failed");
+      }).catch(() => toast("Save failed"));
+      return;
+    } else {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const b64 = String(fr.result || "").split(",")[1] || "";
+        const ok = window.PrasnaAndroid.saveBase64File(n, b64);
+        toast(ok ? "Saved to Download/PrasnaRain/" + n : "Save failed");
+      };
+      fr.readAsDataURL(b);
+      return;
+    }
+  }
+  let a = document.createElement("a");
+  a.href = URL.createObjectURL(b);
+  a.download = n;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ZIP (store-only, offline) */
+const crcT = (() => { let t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc = b => { let c = -1; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+function zip(files) {
+  const te = new TextEncoder(), P = [], C = []; let off = 0;
+  for (const f of files) {
+    const n = te.encode(f.n), d = te.encode(f.d), c = crc(d), h = new DataView(new ArrayBuffer(30)), g = new DataView(new ArrayBuffer(46));
+    h.setUint32(0, 0x04034b50, 1); h.setUint16(4, 20, 1); h.setUint16(6, 0x800, 1); h.setUint32(14, c, 1); h.setUint32(18, d.length, 1); h.setUint32(22, d.length, 1); h.setUint16(26, n.length, 1); P.push(new Uint8Array(h.buffer), n, d);
+    g.setUint32(0, 0x02014b50, 1); g.setUint16(4, 20, 1); g.setUint16(6, 20, 1); g.setUint16(8, 0x800, 1); g.setUint32(16, c, 1); g.setUint32(20, d.length, 1); g.setUint32(24, d.length, 1); g.setUint16(28, n.length, 1); g.setUint32(42, off, 1); C.push(new Uint8Array(g.buffer), n); off += 30 + n.length + d.length;
+  }
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, 1); e.setUint16(8, files.length, 1); e.setUint16(10, files.length, 1); e.setUint32(12, C.reduce((s, x) => s + x.length, 0), 1); e.setUint32(16, off, 1);
+  return new Blob([...P, ...C, new Uint8Array(e.buffer)], { type: "application/zip" });
+}
+async function unzip(buf) {
+  const v = new DataView(buf), d = new TextDecoder(), o = []; let p = 0;
+  while (p + 30 <= buf.byteLength && v.getUint32(p, 1) == 0x04034b50) {
+    const m = v.getUint16(p + 8, 1), cs = v.getUint32(p + 18, 1), nl = v.getUint16(p + 26, 1), el = v.getUint16(p + 28, 1);
+    if (m) throw Error("compressed zip not supported");
+    o.push(d.decode(new Uint8Array(buf, p + 30 + nl + el, cs)));
+    p += 30 + nl + el + cs;
+  }
+  return o;
+}
+
+/* IMPORT / EXPORT & CORRECTION LOG PATCH ENGINE */
+const pack = c => ({ pack: 1, code: c.code, subject: c.subject, name: c.name, qs: c.qs });
+function mergePack(p) {
+  let c = D.ch[p.code] || (D.ch[p.code] = { code: +p.code, subject: p.subject, name: p.name, qs: [] });
+  c.subject = p.subject; c.name = p.name;
+  p.qs.forEach(q => { let i = c.qs.findIndex(x => x.id == q.id); i < 0 ? c.qs.push(q) : c.qs[i] = q; });
+  c.qs.sort((a, b) => a.id - b.id);
+}
+
+function findChapterForPatch(p) {
+  if (p.code !== undefined && D.ch[p.code]) return D.ch[p.code];
+  let sub = String(p.subject || "").trim().toLowerCase();
+  let ch = String(p.chapter || p.name || "").trim().toLowerCase();
+  return CH().find(c => c.subject.toLowerCase() === sub && c.name.toLowerCase() === ch) || null;
+}
+
+function applyCorrectionLog(obj) {
+  let patches = Array.isArray(obj.patches) ? obj.patches : (obj.errorReport || (obj.q && obj.id !== undefined) ? [obj] : null);
+  if (!patches || !patches.length) throw Error("Invalid correction log format");
+  let applied = 0, skipped = 0;
+  patches.forEach(p => {
+    let c = findChapterForPatch(p);
+    if (!c) { skipped++; return; }
+    let q = c.qs.find(x => x.id == p.id);
+    if (!q && p.qn) {
+      let partQs = p.part ? c.qs.filter(x => x.part === p.part) : c.qs;
+      q = partQs[p.qn - 1];
+    }
+    if (!q) { skipped++; return; }
+    let t = String(p.type || q.type || "fib").toLowerCase();
+    let tf = t === "tf";
+    q.type = tf ? "tf" : "fib";
+    q.q = String(p.q ?? q.q);
+    q.a = tf ? (p.a === true || /^t/i.test(String(p.a))) : String(p.a ?? q.a);
+    q.exp = String(p.exp ?? p.explanation ?? q.exp ?? "");
+    applied++;
+  });
+  save();
+  return { applied, skipped };
+}
+
+async function importCorrectionFile(files) {
+  if (!files || !files.length) return;
+  let totalApp = 0, totalSkip = 0;
+  for (const f of files) {
+    try {
+      let parsed = JSON.parse(await f.text());
+      let res = applyCorrectionLog(parsed);
+      totalApp += res.applied; totalSkip += res.skipped;
+    } catch (e) { toast(f.name + ": " + e.message); }
+  }
+  toast(`Patched ${totalApp} question(s)${totalSkip ? ` (${totalSkip} not found in library)` : ""}`);
+  render();
+}
+
+function importCorrectionPaste() {
+  let raw = ($("#corrPaste")?.value || "").trim();
+  if (!raw) return toast("Paste a Correction Log JSON first");
+  try {
+    let res = applyCorrectionLog(JSON.parse(raw));
+    $("#corrPaste").value = "";
+    toast(`Patched ${res.applied} question(s)${res.skipped ? ` (${res.skipped} skipped)` : ""}`);
+    render();
+  } catch (e) { toast("Invalid Correction Log: " + e.message); }
+}
+
+function ingest(j) {
+  if (Array.isArray(j)) return j.reduce((s, x) => s + ingest(x), 0);
+  if (j.correctionLog) {
+    let res = applyCorrectionLog(j);
+    toast(`Correction log applied: ${res.applied} question(s) patched`);
+    return 0;
+  }
+  if (j.pack) { mergePack(j); return 1; }
+  if (j.ch) {
+    Object.values(j.ch).forEach(c => mergePack(pack(c)));
+    D.st = j.st || {}; D.ses = j.ses || []; D.paused = j.paused || [];
+    if (Array.isArray(j.corrections)) D.corrections = j.corrections;
+    return Object.keys(j.ch).length;
+  }
+  if (Array.isArray(j.questions)) {
+    let code = Math.max(0, ...Object.keys(D.ch).map(Number)) + 1;
+    let qs = j.questions.map((x, idx) => {
+      let t = String(x.type || "").toLowerCase();
+      let tf = t === "tf" || typeof x.answer === "boolean";
+      return {
+        id: idx + 1, part: x.subtopic || "Main set", type: tf ? "tf" : "fib",
+        q: String(x.q || x.question || ""),
+        a: tf ? (x.answer === true || /^t/i.test(String(x.answer))) : String(x.answer ?? ""),
+        exp: String(x.explanation || "")
+      };
+    });
+    mergePack({ code, subject: j.subject || "Biology", name: j.chapter || j.title || "Chapter " + code, qs });
+    return 1;
+  }
+  throw Error("not a Prasna rain file");
+}
+
+async function imp(fs) {
+  let n = 0;
+  for (const f of fs) {
+    try {
+      let t = /\.zip$/i.test(f.name) ? await unzip(await f.arrayBuffer()) : [await f.text()];
+      for (const x of t) n += ingest(JSON.parse(x));
+    } catch (e) { toast(f.name + ": " + e.message); }
+  }
+  save(); if (n > 0) toast(n + " chapter(s) imported"); render();
+}
+
+const stamp = () => new Date().toISOString().slice(0, 10);
+const slug = s => String(s || "item").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
+const bk = () => dl("prasna-rain-backup-" + stamp() + ".zip", zip([{ n: "backup.json", d: JSON.stringify({ ch: D.ch, st: D.st, ses: D.ses, paused: D.paused, corrections: D.corrections }) }]));
+const expAll = () => CH().length ? dl("chapters-" + stamp() + ".zip", zip(CH().map(c => ({ n: "chapter-" + c.code + ".json", d: JSON.stringify(pack(c)) })))) : toast("No chapters yet");
+
+function del(c, el) {
+  if (el.dataset.a != "1") {
+    el.dataset.a = 1; let t = el.textContent; el.textContent = "Tap again";
+    setTimeout(() => { el.dataset.a = 0; el.textContent = t; }, 3000);
+    return;
+  }
+  delete D.ch[c];
+  Object.keys(D.st).forEach(k => k.startsWith(c + ".") && delete D.st[k]);
+  S.sel.delete(c);
+  save(); render();
+}
+function loadDemo() {
+  if (!ADMIN || !DEMO_SEED) return;
+  Object.values(DEMO_SEED).forEach(c => mergePack(pack(c)));
+  D.seeded = true;
+  save(); toast("3 demo subjects (6 chapters) loaded"); render();
+}
+
+/* ADMIN CORRECTION LOG RECORDING & EXPORT */
+function recordCorrection(c, q) {
+  if (!ADMIN) return;
+  let patch = {
+    code: c.code, subject: c.subject, chapter: c.name,
+    id: q.id, part: q.part, qn: qn(c, q),
+    type: q.type, q: q.q, a: q.a, exp: q.exp || "",
+    updatedAt: Date.now()
+  };
+  let idx = D.corrections.findIndex(x => x.code == c.code && x.id == q.id);
+  if (idx >= 0) D.corrections[idx] = patch; else D.corrections.unshift(patch);
+  save();
+}
+
+function loadAdminErrorLog() {
+  let raw = ($("#adminErrInput")?.value || "").trim();
+  if (!raw) return toast("Paste the user's Error Report JSON first");
+  try {
+    let j = JSON.parse(raw);
+    let c = findChapterForPatch(j);
+    if (!c) return toast("Matching chapter not found in Admin library");
+    let q = c.qs.find(x => x.id == j.id);
+    if (!q && j.qn) q = c.qs[j.qn - 1];
+    if (!q) return toast("Matching question ID not found in " + c.name);
+    S.pendingErr = { code: c.code, id: q.id, note: j.note || "", userQ: j.q, userA: j.a, userExp: j.exp };
+    render();
+    toast("Loaded " + c.name + " · Q" + qn(c, q));
+  } catch (e) { toast("Invalid JSON: " + e.message); }
+}
+
+function saveAdminErrorFix() {
+  if (!S.pendingErr) return;
+  let c = D.ch[S.pendingErr.code];
+  let q = c && c.qs.find(x => x.id == S.pendingErr.id);
+  if (!c || !q) return;
+  let newType = $("#ae-type").value;
+  q.type = newType;
+  q.q = $("#ae-q").value.trim() || q.q;
+  q.a = newType === "tf" ? $("#ae-a").value === "true" : ($("#ae-a").value.trim() || q.a);
+  q.exp = $("#ae-exp").value.trim();
+  recordCorrection(c, q);
+  S.pendingErr = null;
+  save();
+  toast("Updated in Admin & added to Correction Log");
+  render();
+}
+
+function exportCorrections(scopeType) {
+  if (!D.corrections.length) return toast("No corrections logged yet");
+  let patches = [], fname = "";
+  if (scopeType === "chapter") {
+    let code = +($("#expCorrCh")?.value || 0);
+    patches = D.corrections.filter(x => x.code == code);
+    let cname = D.ch[code]?.name || ("chapter-" + code);
+    fname = `correction-ch-${code}-${slug(cname)}-${stamp()}.json`;
+  } else if (scopeType === "subject") {
+    let sub = $("#expCorrSub")?.value || "";
+    patches = D.corrections.filter(x => x.subject === sub);
+    fname = `correction-subject-${slug(sub)}-${stamp()}.json`;
+  } else {
+    patches = [...D.corrections];
+    fname = `correction-all-${stamp()}.json`;
+  }
+  if (!patches.length) return toast("No corrections for that selection");
+  let payload = { correctionLog: 1, scope: scopeType, exportedAt: new Date().toISOString(), patches };
+  dl(fname, new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+  toast(`Exported ${patches.length} correction(s)`);
+}
+
+function removeCorrection(code, id) {
+  D.corrections = D.corrections.filter(x => !(x.code == code && x.id == id));
+  save(); render();
+}
+
+/* THEME & TYPOGRAPHY */
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", D.set.theme || "amoled");
+  let r = document.documentElement.style;
+  r.setProperty("--ff", FF[D.set.ff] || FF[0]);
+  r.setProperty("--fs", (D.set.fs || 21) + "px");
+}
+function cycTheme() {
+  hap(12);
+  let i = THEMES.indexOf(D.set.theme);
+  D.set.theme = THEMES[(i + 1) % THEMES.length];
+  save(); applyTheme(); render();
+}
+function fz(d) { hap(10); D.set.fs = Math.min(36, Math.max(15, D.set.fs + d)); save(); render(); }
+function ffc() { hap(10); D.set.ff = (D.set.ff + 1) % FF.length; save(); toast("Font: " + FN[D.set.ff]); render(); }
+
+/* STRATIFIED TOPIC-SPANNING RANDOMIZER */
+function fisherYates(arr) {
+  let a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function stratifiedPick(items, count) {
+  const M = items.length;
+  if (count >= M) return [...items];
+  if (count <= 0) return [];
+  const picked = [];
+  for (let j = 0; j < count; j++) {
+    const start = Math.floor((j * M) / count);
+    const end = Math.max(start, Math.floor(((j + 1) * M) / count) - 1);
+    const idx = start + Math.floor(Math.random() * (end - start + 1));
+    picked.push(items[idx]);
+  }
+  return picked;
+}
+function stratifiedInterleave(groups) {
+  const buckets = groups.filter(g => g.length).map(g => [...g]);
+  const out = [];
+  while (buckets.length) {
+    let order = fisherYates(buckets.map((_, i) => i));
+    for (let i of order) if (buckets[i].length) out.push(buckets[i].shift());
+    for (let i = buckets.length - 1; i >= 0; i--) if (!buckets[i].length) buckets.splice(i, 1);
+  }
+  return out;
+}
+
+/* MODAL HELPER */
+function openModal(html, sheet = false) {
+  let m = $("#modal");
+  m.className = "modal-bg open" + (sheet ? " sheet" : "");
+  $("#modalBox").innerHTML = html;
+}
+function closeModal() { $("#modal").className = "modal-bg"; }
+
+/* RENDER ENGINE */
+function render() {
+  applyTheme();
+  let full = ["quiz", "res", "edit"].includes(V);
+  let act = V === "setup" ? "home" : V;
+  let bmc = bmCount();
+  let dueC = dueErrorCount();
+  let corC = D.corrections.length;
+
+  // Desktop Sidebar
+  let sb = $("#sidebar");
+  sb.className = full ? "hide" : "";
+  sb.innerHTML = `
+    <div class="brand">
+      <div class="brand-logo">${ICONS.bolt}</div>
+      <div>
+        <div class="brand-name">Prasna rain</div>
+        <div class="brand-sub">${ADMIN ? "ADMIN STUDIO" : "DESKTOP EDITION"}</div>
+      </div>
+    </div>
+    <div class="snav">
+      ${TABS.map(([k, l, ic]) => {
+        let badge = k === "bm" && bmc ? `<span class="pill-cnt">${bmc}</span>`
+          : k === "revisit" && dueC ? `<span class="pill-cnt due">${dueC}</span>`
+          : ADMIN && k === "more" && corC ? `<span class="pill-cnt">${corC}</span>` : "";
+        return `<button class="${k === act ? "on" : ""}" onclick="navTo('${k}')"><span class="snav-lbl">${ICONS[ic]}<span>${l}</span></span>${badge}</button>`;
+      }).join("")}
+    </div>
+    <div class="sfoot">
+      ${!ADMIN ? `<a class="tg-glow sm" href="${TG_ADMIN_URL}" target="_blank" rel="noopener noreferrer">${ICONS.tg}<span>Contact @CNS_ANS</span></a>` : ""}
+      <button class="b sm" onclick="cycTheme()">Theme · ${THEME_LABELS[D.set.theme]}</button>
+      <button class="b sm" onclick="ffc()">Font · ${FN[D.set.ff]}</button>
+    </div>
+  `;
+
+  // Mobile Topbar & Bottom Nav
+  let tb = $("#topbar");
+  tb.className = full ? "hide" : "";
+  tb.innerHTML = `
+    <div style="display:flex;align-items:center;gap:9px">
+      <div class="brand-logo" style="width:30px;height:30px;border-radius:9px">${ICONS.bolt}</div>
+      <div class="brand-name" style="font-size:16px">Prasna rain ${ADMIN ? '<span class="tag ac">Admin</span>' : ""}</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      ${!ADMIN ? `<a class="tg-glow sm" style="padding:5px 10px;font-size:12px" href="${TG_ADMIN_URL}" target="_blank" rel="noopener noreferrer">${ICONS.tg}<span>@CNS_ANS</span></a>` : ""}
+      <button class="b xs" onclick="cycTheme()">${THEME_LABELS[D.set.theme]}</button>
+    </div>
+  `;
+
+  let nv = $("#nv");
+  nv.style.display = full ? "none" : "flex";
+  nv.innerHTML = TABS.map(([k, l, ic]) => {
+    let dot = k === "revisit" && dueC ? `<span class="mob-dot">${dueC}</span>`
+      : k === "bm" && bmc ? `<span class="mob-dot bm">${bmc}</span>` : "";
+    return `<button class="${k === act ? "on" : ""}" onclick="navTo('${k}')">${dot}${ICONS[ic]}<span>${l.split(" ")[0]}</span></button>`;
+  }).join("");
+
+  let m = $("#m");
+  m.className = V === "quiz" ? "nq" : "";
+  m.innerHTML = ({ home: vHome, setup: vSetup, revisit: vRevisit, bm: vBookmarks, stats: vStats, more: vMore, studio: vStudio, edit: vEdit, quiz: vQuiz, res: vRes })[V]();
+
+  if (!full) m.scrollTop = 0;
+  S.qAnim = "";
+
+  let pm = $("#palModal");
+  if (V === "quiz" && S.palModal) {
+    pm.className = "modal-bg sheet open";
+    $("#palSheet").innerHTML = renderPaletteHTML(true);
+  } else {
+    pm.className = "modal-bg sheet";
+  }
+}
+
+function navTo(k) { hap(10); V = k; render(); }
+
+/* PAUSED SESSIONS ("PAUSE FOR TODAY") */
+function pausedBannerHTML() {
+  if (!D.paused.length) return "";
+  return D.paused.map(p => `
+    <div class="pause-banner">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="tag wa">SAVED FOR TODAY</span>
+          <b style="font-size:14.5px">${E(p.label)}</b>
+        </div>
+        <small class="sub mono" style="margin-top:4px">${Object.keys(p.res).length} answered · ${p.list.length - p.i} remaining · Saved ${new Date(p.savedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</small>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="b p sm" onclick="resumePaused('${p.id}')">Resume ›</button>
+        <button class="b sm" onclick="discardPaused('${p.id}')">Discard</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function pauseForToday() {
+  if (!Q) return;
+  hap(18);
+  Q.t[Q.i] = Q.cur;
+  let chapNames = [...new Set(Q.list.map(x => D.ch[x.c]?.name).filter(Boolean))];
+  let label = chapNames.length === 1 ? chapNames[0] : `${chapNames.length} Chapters Mix`;
+  let id = Q.pausedId || ("p_" + Date.now().toString(36));
+  let entry = {
+    id, label, savedAt: Date.now(),
+    list: Q.list.map(x => ({ c: x.c, id: x.q.id })),
+    i: Q.i, res: Q.res, show: Q.show, t: Q.t, cur: Q.cur, tot: Q.tot,
+    mode: Q.mode, lim: Q.lim, isRevisit: !!Q.isRevisit
+  };
+  D.paused = [entry, ...D.paused.filter(x => x.id !== id)];
+  save();
+  toast("Session paused & saved for today");
+  fin(true);
+}
+
+function resumePaused(id) {
+  hap(15);
+  let p = D.paused.find(x => x.id === id);
+  if (!p) return;
+  let list = p.list.map(x => {
+    let c = D.ch[x.c];
+    let q = c && c.qs.find(z => z.id === x.id);
+    return q ? { c: x.c, q } : null;
+  }).filter(Boolean);
+  if (!list.length) { discardPaused(id); return toast("Saved questions no longer exist"); }
+  Q = {
+    list, i: Math.min(p.i, list.length - 1),
+    res: p.res || {}, show: p.show || {}, t: p.t || {},
+    cur: p.cur || 0, tot: p.tot || 0,
+    mode: p.mode || "free", lim: p.lim || 0,
+    pausedId: p.id, isRevisit: !!p.isRevisit
+  };
+  S.palModal = false;
+  S.qAnim = "anim-jump";
+  V = "quiz";
+  render();
+}
+
+function discardPaused(id) {
+  hap(10);
+  D.paused = D.paused.filter(x => x.id !== id);
+  save(); render();
+}
+
+/* PRACTICE HOME */
+function selTrayHTML() {
+  if (!S.sel.size) return "";
+  let chosen = CH().filter(c => S.sel.has(c.code));
+  return `
+    <div class="sel-tray">
+      <div class="sel-tray-head">
+        <span>Selected Chapters (${chosen.length})</span>
+        <button class="b xs" onclick="clearSel()">Clear all</button>
+      </div>
+      <div class="pill-list">
+        ${chosen.map(c => `<span class="pill">${E(c.subject)} · ${E(c.name)} <button onclick="tg(${c.code},true)">×</button></span>`).join("")}
+      </div>
+    </div>
+  `;
+}
+function clearSel() { hap(12); S.sel.clear(); render(); }
+
+function clist() {
+  let q = S.q.toLowerCase();
+  let items = CH().filter(c => c.subject === S.sub && c.name.toLowerCase().includes(q));
+  if (!items.length) return '<p class="mut">No chapter matches.</p>';
+  return items.map(c => {
+    let a = 0, r = 0, w = 0, bm = 0;
+    c.qs.forEach(x => {
+      let s = D.st[key(c, x)];
+      if (s) { if (s.a) a++; r += s.r; w += s.w; if (s.bm) bm++; }
+    });
+    let on = S.sel.has(c.code);
+    return `
+      <label class="card ch ${on ? "checked" : ""}">
+        <input type="checkbox" ${on ? "checked" : ""} onchange="tg(${c.code},true)">
+        <span>
+          <b>${E(c.name)}</b>
+          <small class="sub mono">${c.qs.length} Qs · ${a} done${r + w ? " · " + Math.round(100 * r / (r + w)) + "% acc" : ""}${bm ? " · ★" + bm : ""}</small>
+        </span>
+      </label>
+    `;
+  }).join("");
+}
+
+const goLabel = () => S.sel.size ? `Configure Practice (${S.sel.size} chapter${S.sel.size > 1 ? "s" : ""}) ›` : "Select at least one chapter";
+function tg(c, fullRender) {
+  hap(10);
+  S.sel.has(c) ? S.sel.delete(c) : S.sel.add(c);
+  if (fullRender) { render(); return; }
+  let g = $("#gb"); if (g) { g.textContent = goLabel(); g.disabled = !S.sel.size; }
+}
+
+function vHome() {
+  let all = CH(), subs = [...new Set(all.map(c => c.subject))];
+  if (!all.length) {
+    return `<h2>Practice Studio</h2>${pausedBannerHTML()}<div class="card"><b>No chapters yet</b><p class="sub">${ADMIN ? "Open Studio to add chapters or load demo subjects." : "Open More and import a chapter JSON/ZIP file."}</p>${ADMIN ? `<button class="b p" style="margin-top:8px" onclick="loadDemo()">Load 3 Demo Subjects</button>` : ""}</div>`;
+  }
+  if (!subs.includes(S.sub)) S.sub = subs[0];
+  return `
+    <h2>Practice Studio</h2>
+    ${pausedBannerHTML()}
+    ${selTrayHTML()}
+    <div class="tabs">
+      ${subs.map(s => {
+        let cnt = CH().filter(c => c.subject === s && S.sel.has(c.code)).length;
+        return `<button class="b ${s === S.sub ? "on" : ""}" onclick="S.sub=${JSON.stringify(s).replace(/"/g, "&quot;")};hap(10);render()">${E(s)}${cnt ? ` (${cnt})` : ""}</button>`;
+      }).join("")}
+    </div>
+    <input type="search" placeholder="Search chapters in ${E(S.sub)}..." value="${E(S.q)}" oninput="S.q=this.value;$('#cl').innerHTML=clist()">
+    <div id="cl" class="${IS_DESK ? "dgrid3" : ""}" style="margin-top:10px">${clist()}</div>
+    <div class="sticky">
+      <button class="b p big" id="gb" ${S.sel.size ? "" : "disabled"} onclick="hap(15);V='setup';render()">${goLabel()}</button>
+    </div>
+  `;
+}
+
+/* PRACTICE SETUP */
+function filterChapterQs(c) {
+  let f = S.f, any = f.new || f.wrong || f.slow || f.bm;
+  return c.qs.filter(q => {
+    let s = D.st[key(c, q)];
+    if (!any) return true;
+    return (f.new && (!s || !s.a)) || (f.wrong && s && s.w > 0) || (f.slow && s && s.slow) || (f.bm && s && s.bm);
+  });
+}
+function selectedChapters() { return CH().filter(c => S.sel.has(c.code)); }
+function pool() {
+  let o = [];
+  selectedChapters().forEach(c => filterChapterQs(c).forEach(q => o.push({ c: c.code, q })));
+  return o;
+}
+
+function setPerCh(code, val, max) {
+  let v = Math.max(0, Math.min(max, parseInt(val, 10) || 0));
+  S.perCh[code] = v;
+  let sumEl = $("#pcSum");
+  if (sumEl) {
+    let tot = selectedChapters().reduce((a, c) => {
+      let mx = filterChapterQs(c).length;
+      return a + Math.min(mx, S.perCh[c.code] ?? mx);
+    }, 0);
+    sumEl.textContent = tot + " total questions selected";
+  }
+}
+
+function vSetup() {
+  let chs = selectedChapters();
+  if (!chs.length) { V = "home"; return vHome(); }
+  let totalPool = pool().length;
+  let pcSum = 0;
+  let perChRows = chs.map(c => {
+    let avail = filterChapterQs(c).length;
+    if (S.perCh[c.code] === undefined) S.perCh[c.code] = Math.min(avail, Math.max(1, Math.ceil(avail / 2)));
+    let cur = Math.min(avail, S.perCh[c.code]);
+    pcSum += cur;
+    return `
+      <div class="qrow">
+        <div><b>${E(c.name)}</b><small class="sub">${E(c.subject)} · ${avail} available</small></div>
+        <input type="number" min="0" max="${avail}" value="${cur}" oninput="setPerCh(${c.code}, this.value, ${avail})">
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="row" style="margin-bottom:10px"><button class="b sm" style="flex:none" onclick="hap(10);V='home';render()">‹ Back to Chapters</button></div>
+    <h2>Configure Practice</h2>
+    ${selTrayHTML()}
+    <div class="${IS_DESK ? "dgrid2" : ""}">
+      <div>
+        <div class="card">
+          <h3>1. Question Filter</h3>
+          ${[["new","New or unattempted"],["wrong","My mistakes"],["slow","Slower than my average"],["bm","★ Bookmarked questions"]].map(([k, l]) =>
+            `<label class="op"><input type="checkbox" ${S.f[k] ? "checked" : ""} onchange="S.f['${k}']=this.checked;hap(10);render()"><span>${l}</span></label>`
+          ).join("")}
+          <small class="sub mono" style="margin-top:6px"><b>${totalPool}</b> matching questions across ${chs.length} chapter${chs.length > 1 ? "s" : ""}.</small>
+        </div>
+        <div class="card">
+          <h3>3. Topic-Spanning Pattern</h3>
+          <label class="op"><input type="checkbox" ${S.shuf ? "checked" : ""} onchange="S.shuf=this.checked;hap(10);render()"><span><b>Stratified random selection</b></span></label>
+          <small class="sub">Skips varying gaps across each chapter so every topic from start to finish is covered evenly.</small>
+        </div>
+      </div>
+      <div class="card">
+        <h3>2. Practice Mode</h3>
+        ${[
+          ["free", "All matching questions (Free practice)"],
+          ["count", "Fixed total number of questions"],
+          ["per_ch", "Custom questions per chapter"],
+          ["time", "Time limit (max questions in time)"]
+        ].map(([k, l]) => `
+          <label class="op"><input type="radio" name="md" ${S.mode === k ? "checked" : ""} onchange="S.mode='${k}';hap(10);render()"><span>${l}</span></label>
+          ${S.mode === k && k === "count" ? `<div style="padding:4px 0 8px 26px"><small class="sub">Total questions (auto-distributed; per-chapter manual split N/A)</small><input type="number" min="1" max="${Math.max(1, totalPool)}" value="${S.n}" onchange="S.n=Math.max(1,+this.value||10)"></div>` : ""}
+          ${S.mode === k && k === "per_ch" ? `<div style="padding:6px 0 6px 26px">${perChRows}<small id="pcSum" class="sub mono" style="margin-top:6px;font-weight:700">${pcSum} total questions selected</small></div>` : ""}
+          ${S.mode === k && k === "time" ? `<div style="padding:4px 0 8px 26px"><small class="sub">Minutes (full pool; fixed question count N/A)</small><input type="number" min="1" value="${S.m}" onchange="S.m=Math.max(1,+this.value||10)"></div>` : ""}
+        `).join("")}
+      </div>
+    </div>
+    <button class="b p big" style="width:100%;max-width:420px;margin-top:6px" onclick="begin()">Start Practice ›</button>
+  `;
+}
+
+function begin() {
+  hap(18);
+  selectedChapters().forEach(c => PrasnaSync.fetchChapter(c.code));
+  let chs = selectedChapters();
+  let groups = chs.map(c => ({ c, qs: filterChapterQs(c).map(q => ({ c: c.code, q })) })).filter(g => g.qs.length > 0);
+  if (!groups.length) return toast("No questions match these filters");
+
+  let finalList = [];
+  if (S.mode === "per_ch") {
+    let picked = groups.map(g => {
+      let want = Math.min(g.qs.length, S.perCh[g.c.code] ?? g.qs.length);
+      return S.shuf ? stratifiedPick(g.qs, want) : g.qs.slice(0, want);
+    }).filter(a => a.length > 0);
+    if (!picked.length) return toast("Select at least 1 question");
+    finalList = S.shuf ? fisherYates(picked.flat()) : picked.flat();
+  } else if (S.mode === "count") {
+    let totalAvail = groups.reduce((s, g) => s + g.qs.length, 0);
+    let target = Math.min(totalAvail, Math.max(1, S.n));
+    let quotas = groups.map(g => Math.floor((g.qs.length / totalAvail) * target));
+    if (target >= groups.length) quotas = quotas.map((q, i) => Math.max(1, Math.min(groups[i].qs.length, q)));
+    let curSum = quotas.reduce((a, b) => a + b, 0), guard = 0;
+    while (curSum < target && guard++ < 500) for (let i = 0; i < groups.length && curSum < target; i++) if (quotas[i] < groups[i].qs.length) { quotas[i]++; curSum++; }
+    while (curSum > target && guard++ < 500) for (let i = groups.length - 1; i >= 0 && curSum > target; i--) if (quotas[i] > 1) { quotas[i]--; curSum--; }
+    let picked = groups.map((g, i) => S.shuf ? stratifiedPick(g.qs, quotas[i]) : g.qs.slice(0, quotas[i]));
+    finalList = S.shuf ? fisherYates(picked.flat()) : picked.flat();
+  } else {
+    finalList = S.shuf ? stratifiedInterleave(groups.map(g => fisherYates(g.qs))) : groups.flatMap(g => g.qs);
+  }
+  run(finalList, false);
+}
+
+function run(l, isRevisit = false) {
+  Q = { list: l, i: 0, res: {}, show: {}, t: {}, cur: 0, tot: 0, mode: S.mode, lim: S.mode === "time" ? S.m * 60 : 0, pausedId: null, isRevisit };
+  S.palModal = false;
+  S.qAnim = "anim-jump";
+  V = "quiz";
+  render();
+}
+
+const done = i => Q.res[i] && Q.res[i].r !== "s";
+
+setInterval(() => {
+  if (V !== "quiz" || !Q || Q.fin || document.hidden) return;
+  if (!Q.show[Q.i] && !done(Q.i)) Q.cur += 0.25;
+  Q.tot += 0.25;
+  let t = $("#tm");
+  if (t) t.textContent = fmt(Q.cur) + " · " + (Q.lim ? fmt(Q.lim - Q.tot) : fmt(Q.tot));
+  if (Q.lim && Q.tot >= Q.lim) fin(false);
+}, 250);
+
+/* QUESTION PALETTE */
+function renderPaletteHTML(isModal) {
+  let rCnt = 0, wCnt = 0, sCnt = 0, bmC = 0;
+  Q.list.forEach((it, idx) => {
+    let x = Q.res[idx];
+    if (x) { if (x.r === "r") rCnt++; else if (x.r === "w") wCnt++; else sCnt++; }
+    if (isBM(it.c, it.q.id)) bmC++;
+  });
+  return `
+    <div class="row" style="margin:0 0 6px;flex:none">
+      <b style="font-size:15px">Question Palette</b>
+      <button class="b xs" style="flex:none" onclick="togglePal()">${isModal ? "Close ✕" : "Hide"}</button>
+    </div>
+    <div class="pal-leg">
+      <span><i class="leg-dot" style="background:var(--ok)"></i>Right (${rCnt})</span>
+      <span><i class="leg-dot" style="background:var(--no)"></i>Wrong (${wCnt})</span>
+      <span><i class="leg-dot" style="background:var(--wa)"></i>Skip (${sCnt})</span>
+      <span><i class="leg-dot" style="background:var(--bm)"></i>★ (${bmC})</span>
+    </div>
+    <div class="pal-grid">
+      ${Q.list.map((it, idx) => {
+        let x = Q.res[idx];
+        let cls = (idx === Q.i ? "cur " : "") + (x ? x.r : "");
+        let bm = isBM(it.c, it.q.id);
+        return `<button class="ptile ${cls}" onclick="jumpTo(${idx})">${idx + 1}${bm ? '<span class="pbm">★</span>' : ""}</button>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+function togglePal() {
+  hap(10);
+  if (IS_DESK && window.innerWidth > 680) S.palOpen = !S.palOpen;
+  else S.palModal = !S.palModal;
+  render();
+}
+
+function jumpTo(idx) {
+  if (idx < 0 || idx >= Q.list.length) return;
+  hap(12);
+  Q.t[Q.i] = Q.cur;
+  S.qAnim = idx > Q.i ? "anim-next" : idx < Q.i ? "anim-prev" : "anim-jump";
+  Q.i = idx; Q.cur = Q.t[idx] || 0;
+  S.palModal = false;
+  render();
+}
+
+function toggleBM(code, qid) {
+  hap(18);
+  let s = ensureStat(code + "." + qid);
+  s.bm = !s.bm;
+  save();
+  toast(s.bm ? "Bookmarked ★" : "Bookmark removed");
+  render();
+  let b = $("#bmBtn");
+  if (b) { b.classList.remove("bm-pop"); void b.offsetWidth; b.classList.add("bm-pop"); }
+}
+
+/* QUIZ DISPLAY SETTINGS POPOVER */
+function openDisplaySheet() {
+  hap(10);
+  openModal(`
+    <div class="row" style="margin:0 0 12px"><h3 style="margin:0">Display & Reading</h3><button class="b xs" style="flex:none" onclick="closeModal()">Done</button></div>
+    <div style="display:grid;gap:10px">
+      <div>
+        <small class="sub" style="margin-bottom:4px">Theme</small>
+        <div class="row">
+          ${THEMES.map(th => `<button class="b sm ${D.set.theme === th ? "p" : ""}" onclick="D.set.theme='${th}';save();render();openDisplaySheet()">${THEME_LABELS[th]}</button>`).join("")}
+        </div>
+      </div>
+      <div>
+        <small class="sub" style="margin-bottom:4px">Font Family</small>
+        <div class="row" style="flex-wrap:wrap">
+          ${FN.map((fn, i) => `<button class="b sm ${D.set.ff === i ? "p" : ""}" onclick="D.set.ff=${i};save();render();openDisplaySheet()">${fn}</button>`).join("")}
+        </div>
+      </div>
+      <div>
+        <small class="sub" style="margin-bottom:4px">Text Size (${D.set.fs}px)</small>
+        <div class="row">
+          <button class="b sm" onclick="fz(-2);openDisplaySheet()">A−</button>
+          <button class="b sm" onclick="fz(2);openDisplaySheet()">A+</button>
+        </div>
+      </div>
+    </div>
+  `, !IS_DESK);
+}
+
+/* ADMIN-ONLY INLINE EDIT MODAL (ALSO LOGS TO CORRECTION LOG!) */
+function openInlineEdit() {
+  if (!ADMIN || !Q) return;
+  let it = Q.list[Q.i], c = D.ch[it.c], q = it.q;
+  openModal(`
+    <h3 style="margin-bottom:10px">Edit Question (Admin)</h3>
+    <small class="sub">Question Text</small>
+    <textarea id="ie-q" rows="3">${E(q.q)}</textarea>
+    <small class="sub" style="margin-top:6px">Answer</small>
+    ${q.type === "tf"
+      ? `<select id="ie-a"><option value="true" ${q.a ? "selected" : ""}>True</option><option value="false" ${q.a ? "" : "selected"}>False</option></select>`
+      : `<input id="ie-a" value="${E(q.a)}">`}
+    <small class="sub" style="margin-top:6px">Explanation</small>
+    <textarea id="ie-e" rows="3">${E(q.exp || "")}</textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="b" onclick="closeModal()">Cancel</button>
+      <button class="b p" onclick="saveInlineEdit()">Save & Log Correction</button>
+    </div>
+  `);
+}
+function saveInlineEdit() {
+  if (!ADMIN || !Q) return;
+  let it = Q.list[Q.i], c = D.ch[it.c], q = it.q;
+  q.q = $("#ie-q").value.trim() || q.q;
+  q.a = q.type === "tf" ? $("#ie-a").value === "true" : ($("#ie-a").value.trim() || q.a);
+  q.exp = $("#ie-e").value.trim();
+  recordCorrection(c, q);
+  save(); closeModal(); toast("Question updated & logged"); render();
+}
+
+/* USER-ONLY ERROR REPORT MODAL (JSON SCHEMA AUTO-COPY + TELEGRAM REDIRECT) */
+function buildErrorReportJSON(c, q, note = "") {
+  return JSON.stringify({
+    errorReport: 1,
+    code: c.code,
+    subject: c.subject,
+    chapter: c.name,
+    id: q.id,
+    qn: qn(c, q),
+    part: q.part,
+    type: q.type,
+    q: q.q,
+    a: q.a,
+    exp: q.exp || "",
+    note: note
+  }, null, 2);
+}
+
+function openReportModal() {
+  if (ADMIN || !Q) return;
+  hap(16);
+  let it = Q.list[Q.i], c = D.ch[it.c], q = it.q;
+  let jsonStr = buildErrorReportJSON(c, q, "");
+  copyText(jsonStr, "Error Report JSON copied!");
+  openModal(`
+    <div class="row" style="margin:0 0 8px">
+      <h3 style="margin:0;color:var(--no-text)">Error Report Copied</h3>
+      <button class="b xs" style="flex:none" onclick="closeModal()">Close</button>
+    </div>
+    <small class="sub" style="margin-bottom:8px">The question, answer, and explanation are formatted in JSON below and copied to your clipboard. Add an optional note, then send it to @Soumya_talk_bot on Telegram.</small>
+    <input id="rep-note" placeholder="Optional note (e.g., Answer should be False / typo)..." oninput="updateRepJson()">
+    <textarea id="rep-json" readonly rows="8" class="mono" style="font-size:11.5px;margin-top:6px">${E(jsonStr)}</textarea>
+    <div style="display:grid;gap:8px;margin-top:10px">
+      <button class="b p" onclick="copyRepJson()">Copy Error JSON Again</button>
+      <a class="tg-glow" href="${TG_ERROR_GROUP_URL}" target="_blank" rel="noopener noreferrer">${ICONS.tg}<span>Send Copied Error to @Soumya_talk_bot ↗</span></a>
+    </div>
+  `, !IS_DESK);
+}
+
+function updateRepJson() {
+  if (!Q) return;
+  let it = Q.list[Q.i], c = D.ch[it.c], q = it.q;
+  let note = ($("#rep-note")?.value || "").trim();
+  $("#rep-json").value = buildErrorReportJSON(c, q, note);
+}
+
+function copyRepJson() {
+  hap(12);
+  copyText($("#rep-json").value, "Error Report JSON copied!");
+}
+
+/* QUIZ VIEW (STRICT T/F vs FIB SEPARATION) */
+function vQuiz() {
+  let it = Q.list[Q.i], c = D.ch[it.c], q = it.q, r = Q.res[Q.i];
+  let sh = Q.show[Q.i] || done(Q.i);
+  let last = Q.i === Q.list.length - 1;
+  let bm = isBM(c.code, q.id);
+  let st = D.st[key(c, q)];
+  let starTag = st && st.w > 0 ? `<span class="tag ${starClass(st.w)}">${starBadge(st.w)} (${st.w}✗)</span>` : "";
+
+  let ctl = "";
+  if (done(Q.i)) {
+    ctl = `<div class="sub mono" style="text-align:center;font-weight:700;padding:4px 0;color:${r.r === "r" ? "var(--ok-text)" : "var(--no-text)"}">${r.r === "r" ? "✓ Correct · +4" : "✗ Wrong · −1"}</div>`;
+  } else if (sh) {
+    ctl = `<div class="row"><button class="b ok" onclick="mk('r')">Right +4</button><button class="b no" onclick="mk('w')">Wrong −1</button><button class="b wa" onclick="mk('s')">Skip 0</button></div>`;
+  } else if (q.type === "tf") {
+    // TRUE / FALSE ONLY — NO REVEAL ANSWER BUTTON
+    ctl = `<div class="row"><button class="b big" onclick="tfa(true)">True</button><button class="b big" onclick="tfa(false)">False</button></div>`;
+  } else {
+    // FILL IN THE BLANKS ONLY — NO TRUE / FALSE BUTTONS
+    ctl = `<button class="b p big" onclick="rv()">Reveal Answer</button>`;
+  }
+
+  return `
+    <div class="qz-wrap">
+      <div class="qz">
+        <div class="qt">
+          <div class="qt-group">
+            <button class="b xs" onclick="hap(15);fin(false)">End</button>
+            <button class="b xs wa" onclick="pauseForToday()" title="Pause & Save for Today">⏸ Pause</button>
+          </div>
+          <div class="qt-group">
+            <span class="mono" style="font-weight:700;font-size:13.5px">${Q.i + 1}/${Q.list.length}</span>
+            <span id="tm" class="sub mono" style="font-size:12.5px">${fmt(Q.cur)} · ${Q.lim ? fmt(Q.lim - Q.tot) : fmt(Q.tot)}</span>
+          </div>
+          <div class="qt-group">
+            <button class="b xs" onclick="togglePal()" title="Question Palette">⊞</button>
+            <button class="b xs" onclick="openDisplaySheet()" title="Font & Theme">Aa</button>
+          </div>
+        </div>
+        <div class="bar"><i style="width:${100 * (Q.i + 1) / Q.list.length}%"></i></div>
+
+        <div class="card qc ${S.qAnim}">
+          <div class="qc-head">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+              <span class="tag ac">${q.type === "tf" ? "TRUE / FALSE" : "FILL IN BLANK"}</span>
+              <small class="sub"><b>${E(c.name)}</b> · Q${qn(c, q)}</small>
+              ${starTag}
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0">
+              <button id="bmBtn" class="b xs ${bm ? "bm-on" : ""}" onclick="toggleBM(${c.code},${q.id})" title="Bookmark">${bm ? "★" : "☆"}</button>
+              ${ADMIN
+                ? `<button class="b xs" onclick="openInlineEdit()" title="Edit Question">${ICONS.edit}</button>`
+                : `<button class="b xs no" onclick="openReportModal()" title="Report Error">${ICONS.flag}</button>`}
+            </div>
+          </div>
+          <div class="q">${fmtQ(q.q, q.type)}</div>
+          ${sh ? `
+            <div class="rv">
+              <div class="rv-top">
+                <div class="rv-ans">Answer: ${q.type === "tf" ? (q.a ? "True" : "False") : E(q.a)}</div>
+                ${!ADMIN ? `<button class="b xs no" onclick="openReportModal()">${ICONS.flag}<span>Error Report</span></button>` : ""}
+              </div>
+              <p>${E(q.exp || "No explanation added.")}</p>
+            </div>` : ""}
+        </div>
+
+        <div class="act">
+          ${ctl}
+          <div class="row">
+            <button class="b" ${Q.i === 0 ? "disabled" : ""} onclick="mv(-1)">‹ Previous</button>
+            <button class="b ${sh ? "p" : ""}" onclick="mv(1)">${last ? "Finish ✓" : "Next ›"}</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="pal-side ${S.palOpen ? "" : "closed"}">
+        ${renderPaletteHTML(false)}
+      </aside>
+    </div>
+  `;
+}
+
+function rv() { hap(16); Q.show[Q.i] = 1; render(); }
+function tfa(v) { mk(Q.list[Q.i].q.a === v ? "r" : "w"); }
+
+function mk(r) {
+  if (done(Q.i)) return;
+  if (r === "r") hap([15, 35, 20]);
+  else if (r === "w") hap([35, 30, 35]);
+  else hap(10);
+
+  let it = Q.list[Q.i], c = D.ch[it.c], t = Q.cur;
+  if (r !== "s") {
+    let k = key(c, it.q);
+    let s = ensureStat(k);
+    let all = [];
+    c.qs.forEach(x => { let z = D.st[key(c, x)]; if (z) all.push(...z.ts); });
+    let th = all.length >= 5 ? savg(all) : 0;
+
+    s.a++; s[r]++; s.last = r;
+    s.ts.push(Math.round(t)); if (s.ts.length > 20) s.ts.shift();
+    if (th) s.slow = t > 1.5 * th;
+
+    s.hist.push(r);
+    if (s.hist.length > 12) s.hist.shift();
+
+    if (r === "w") {
+      s.stage = 0;
+      s.nextDue = Date.now() + SR_DAYS[0] * DAY_MS;
+    } else if (r === "r" && s.w > 0 && s.stage < 4) {
+      s.stage = Math.min(4, s.stage + 1);
+      s.nextDue = s.stage < 4 ? Date.now() + SR_DAYS[s.stage] * DAY_MS : 0;
+    }
+    save();
+  }
+  Q.res[Q.i] = { r, t };
+  Q.show[Q.i] = 1;
+  render();
+}
+
+function mv(d) {
+  hap(12);
+  if (d > 0 && !Q.res[Q.i]) Q.res[Q.i] = { r: "s", t: Q.cur };
+  Q.t[Q.i] = Q.cur;
+  let n = Q.i + d;
+  if (n < 0) return;
+  if (n >= Q.list.length) return fin(false);
+  S.qAnim = d > 0 ? "anim-next" : "anim-prev";
+  Q.i = n; Q.cur = Q.t[n] || 0;
+  render();
+}
+
+function fin(wasPaused = false) {
+  if (Q.fin) return;
+  Q.fin = 1;
+  if (!wasPaused && Q.pausedId) D.paused = D.paused.filter(x => x.id !== Q.pausedId);
+  let R = { r: 0, w: 0, s: 0 }, ts = [];
+  Q.list.forEach((it, i) => {
+    let x = Q.res[i]; if (!x) return;
+    R[x.r]++;
+    if (x.r === "s") ensureStat(key(D.ch[it.c], it.q)).s++;
+    else ts.push(x.t);
+  });
+  let av = savg(ts);
+  Q.sum = { ...R, sc: R.r * 4 - R.w, tot: Q.tot, av, slow: av ? ts.filter(t => t > 1.5 * av).length : 0, paused: wasPaused };
+  if (R.r + R.w + R.s > 0) {
+    D.ses.push({ d: Date.now(), r: R.r, w: R.w, s: R.s, sc: Q.sum.sc, t: Math.round(Q.tot), ch: [...new Set(Q.list.map(x => x.c))], paused: wasPaused });
+  }
+  save(); V = "res"; render();
+}
+
+function vRes() {
+  let s = Q.sum;
+  return `
+    <div style="margin-bottom:10px"><span class="tag ${s.paused ? "wa" : "ac"}">${s.paused ? "PAUSED & SAVED FOR TODAY" : "SESSION COMPLETE"}</span></div>
+    <h2>Today's Report</h2>
+    <div class="card" style="text-align:center;padding:22px">
+      <b class="mono" style="font-size:44px;color:var(--ac-text)">${s.sc >= 0 ? "+" + s.sc : s.sc}</b>
+      <p class="sub">Score (+4 right, −1 wrong, 0 skipped)</p>
+    </div>
+    <div class="tiles">
+      <div class="card"><b style="color:var(--ok-text)">${s.r}</b>Right</div>
+      <div class="card"><b style="color:var(--no-text)">${s.w}</b>Wrong</div>
+      <div class="card"><b>${s.s}</b>Skipped</div>
+      <div class="card"><b>${s.r + s.w ? Math.round(100 * s.r / (s.r + s.w)) : 0}%</b>Accuracy</div>
+    </div>
+    <div class="row" style="margin-top:14px;max-width:480px">
+      <button class="b p" onclick="navTo('revisit')">Error Revisit</button>
+      <button class="b" onclick="navTo('home')">Dashboard</button>
+    </div>
+  `;
+}
+
+addEventListener("keydown", e => {
+  if (V !== "quiz" || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if ($("#modal").classList.contains("open")) return;
+  let q = Q.list[Q.i].q, k = e.key.toLowerCase(), sh = Q.show[Q.i] || done(Q.i);
+  if (k === "arrowright") mv(1);
+  else if (k === "arrowleft") mv(-1);
+  else if (k === "b") toggleBM(Q.list[Q.i].c, q.id);
+  else if (k === "p") togglePal();
+  else if (done(Q.i)) return;
+  else if (!sh && q.type === "tf" && (k === "t" || k === "f")) tfa(k === "t");
+  else if (!sh && q.type !== "tf" && (k === " " || k === "enter")) { e.preventDefault(); rv(); }
+  else if (sh && "123".includes(k) && k) mk("rws"[k - 1]);
+});
+
+/* ERROR REVISIT TAB */
+function getRevisitItems(subjectFilter, phaseFilter) {
+  let out = [];
+  CH().forEach(c => {
+    if (subjectFilter !== "ALL" && c.subject !== subjectFilter) return;
+    c.qs.forEach(q => {
+      let s = D.st[key(c, q)];
+      if (!isErrorActive(s)) return;
+      if (phaseFilter === "due" && !isErrorDue(s)) return;
+      if (["0", "1", "2", "3"].includes(String(phaseFilter)) && s.stage !== Number(phaseFilter)) return;
+      out.push({ c, q, s });
+    });
+  });
+  out.sort((a, b) => b.s.w - a.s.w || (a.s.nextDue || 0) - (b.s.nextDue || 0));
+  return out;
+}
+
+function launchRevisit(items) {
+  if (!items.length) return toast("No mistakes in this phase yet");
+  S.mode = "free";
+  run(items.map(x => ({ c: x.c.code, q: x.q })), true);
+}
+function launchRevisitFilter() { launchRevisit(getRevisitItems(S.revSub, S.revPhase)); }
+function launchChapterRevisit(code) { launchRevisit(getRevisitItems("ALL", S.revPhase).filter(x => x.c.code === code)); }
+const one = (c, id, isRev = false) => { PrasnaSync.fetchChapter(c); S.mode = "free"; run([{ c, q: D.ch[c].qs.find(q => q.id == id) }], isRev); };
+
+function vRevisit() {
+  let subs = ["ALL", ...new Set(CH().map(c => c.subject))];
+  if (!subs.includes(S.revSub)) S.revSub = "ALL";
+  let allErr = getRevisitItems(S.revSub, "all");
+  let dueErr = allErr.filter(x => isErrorDue(x.s));
+  let byStage = [0, 1, 2, 3].map(st => allErr.filter(x => x.s.stage === st));
+  let filtered = getRevisitItems(S.revSub, S.revPhase);
+
+  let byChap = new Map();
+  filtered.forEach(x => {
+    if (!byChap.has(x.c.code)) byChap.set(x.c.code, { c: x.c, items: [] });
+    byChap.get(x.c.code).items.push(x);
+  });
+
+  let cards = [...byChap.values()].map(({ c, items }) => `
+    <div class="card">
+      <div class="row" style="margin-bottom:6px">
+        <div><b>${E(c.subject)} · ${E(c.name)}</b><small class="sub">${items.length} mistake${items.length > 1 ? "s" : ""} in active recall</small></div>
+        <button class="b p sm" style="flex:none" onclick="launchChapterRevisit(${c.code})">Re-attempt ${items.length}</button>
+      </div>
+      <div class="chips">
+        ${items.map(({ q, s }) => {
+          let dots = s.hist.slice(-12).map(h => `<i class="${h === "r" ? "ok" : "no"}"></i>`).join("");
+          return `<button class="chip ${starClass(s.w)}" onclick="one(${c.code},${q.id},true)" title="Stage: ${SR_LABELS[s.stage]} · ${dueLabel(s)} · ${s.a}/12 attempts">
+            ${starBadge(s.w)} <span>Q${qn(c, q)}</span>
+            <span class="mono" style="font-size:10.5px;opacity:0.85">${SR_LABELS[s.stage]}</span>
+            <span class="att-dots">${dots}</span>
+          </button>`;
+        }).join("")}
+      </div>
+    </div>
+  `);
+
+  return `
+    <div class="row" style="margin-bottom:8px">
+      <h2 style="margin:0">Error Revisit</h2>
+      ${filtered.length ? `<button class="b p sm" style="flex:none" onclick="launchRevisitFilter()">Re-attempt All (${filtered.length})</button>` : ""}
+    </div>
+    <p class="sub" style="margin-bottom:12px">Spaced active-recall cycles (<b>Day 1 → Day 3 → Day 7 → Day 21</b>). Repeat mistakes escalate stars (★ → ★★ → ★★★ → ★★★★) across up to 12 attempts.</p>
+    <div class="tabs">
+      ${subs.map(s => `<button class="b ${S.revSub === s ? "on" : ""}" onclick="S.revSub=${JSON.stringify(s).replace(/"/g, "&quot;")};hap(10);render()">${s === "ALL" ? "All Subjects" : E(s)}</button>`).join("")}
+    </div>
+    <div class="phase-grid">
+      <button class="phase-card ${S.revPhase === "all" ? "on" : ""}" onclick="S.revPhase='all';hap(10);render()"><span class="tag ac">ALL ACTIVE</span><b>${allErr.length}</b><small class="sub">${dueErr.length} due now</small></button>
+      <button class="phase-card ${S.revPhase === "0" ? "on" : ""}" onclick="S.revPhase='0';hap(10);render()"><span class="tag no">DAY 1</span><b>${byStage[0].length}</b><small class="sub">Next-day fix</small></button>
+      <button class="phase-card ${S.revPhase === "1" ? "on" : ""}" onclick="S.revPhase='1';hap(10);render()"><span class="tag wa">DAY 3</span><b>${byStage[1].length}</b><small class="sub">3-day gap</small></button>
+      <button class="phase-card ${S.revPhase === "2" ? "on" : ""}" onclick="S.revPhase='2';hap(10);render()"><span class="tag ac">DAY 7</span><b>${byStage[2].length}</b><small class="sub">7-day gap</small></button>
+      <button class="phase-card ${S.revPhase === "3" ? "on" : ""}" onclick="S.revPhase='3';hap(10);render()"><span class="tag ok">DAY 21</span><b>${byStage[3].length}</b><small class="sub">21-day lock</small></button>
+    </div>
+    <div class="${IS_DESK ? "dgrid2" : ""}">
+      ${cards.join("") || '<div class="card">No mistakes in this phase yet. Any wrong answer during practice automatically enters the spaced-repetition cycle here.</div>'}
+    </div>
+  `;
+}
+
+/* BOOKMARKS VIEW */
+function practiceAllBM() {
+  let list = [];
+  CH().forEach(c => c.qs.forEach(q => { if (isBM(c.code, q.id)) list.push({ c: c.code, q }); }));
+  if (!list.length) return toast("No bookmarked questions yet");
+  S.mode = "free"; run(list, false);
+}
+function practiceChBM(code) {
+  let c = D.ch[code];
+  let list = c.qs.filter(q => isBM(code, q.id)).map(q => ({ c: code, q }));
+  if (!list.length) return;
+  S.mode = "free"; run(list, false);
+}
+function vBookmarks() {
+  let cards = [], total = 0;
+  CH().forEach(c => {
+    let bqs = c.qs.filter(q => isBM(c.code, q.id));
+    if (!bqs.length) return;
+    total += bqs.length;
+    cards.push(`
+      <div class="card">
+        <div class="row" style="margin-bottom:8px">
+          <div><b>${E(c.subject)} · ${E(c.name)}</b><small class="sub">${bqs.length} bookmarked</small></div>
+          <button class="b sm p" style="flex:none" onclick="practiceChBM(${c.code})">Practice ${bqs.length}</button>
+        </div>
+        <div class="chips">
+          ${bqs.map(q => `<button class="chip" onclick="one(${c.code},${q.id})"><span style="color:var(--wa-text)">★</span> Q${qn(c, q)}</button>`).join("")}
+        </div>
+      </div>
+    `);
+  });
+  return `
+    <div class="row" style="margin-bottom:8px">
+      <h2 style="margin:0">Bookmarks</h2>
+      ${total ? `<button class="b p sm" style="flex:none" onclick="practiceAllBM()">Practice All (${total})</button>` : ""}
+    </div>
+    <p class="sub" style="margin-bottom:12px">Important questions you have bookmarked during practice.</p>
+    <div class="${IS_DESK ? "dgrid2" : ""}">
+      ${cards.join("") || '<div class="card">No bookmarks yet. Tap <b>☆</b> on any question during practice to save it here.</div>'}
+    </div>
+  `;
+}
+
+/* PROGRESS */
+function vStats() {
+  let r = 0, w = 0, ts = [], rows = [];
+  CH().forEach(c => {
+    let a = 0, cr = 0, cw = 0, t = [];
+    c.qs.forEach(q => { let s = D.st[key(c, q)]; if (!s) return; if (s.a) a++; cr += s.r; cw += s.w; t.push(...s.ts); });
+    r += cr; w += cw; ts.push(...t);
+    if (cr + cw) rows.push({ c, a, t: savg(t), m: cw / (cr + cw), n: cr + cw });
+  });
+  rows.sort((x, y) => y.m - x.m);
+  return `
+    <h2>Progress</h2>
+    <div class="tiles">
+      <div class="card"><b>${r + w}</b>Attempted</div>
+      <div class="card"><b style="color:var(--ok-text)">${r + w ? Math.round(100 * r / (r + w)) : 0}%</b>Accuracy</div>
+      <div class="card"><b>${fmt(savg(ts))}</b>Avg / Q</div>
+      <div class="card"><b>${fmt(D.ses.reduce((s, x) => s + x.t, 0))}</b>Total Time</div>
+    </div>
+    <div class="${IS_DESK ? "dgrid2" : ""}" style="margin-top:14px">
+      <div class="card">
+        <h3>Most Mistake-Prone Chapters</h3>
+        ${rows.map(x => `<div style="margin-top:10px"><div class="row"><span>${E(x.c.name)}</span><span class="mono sub" style="flex:none">${Math.round(100 * x.m)}% wrong · ${fmt(x.t)}</span></div><div class="mb"><i style="width:${100 * x.m}%"></i></div></div>`).join("") || '<p class="sub">Practise a chapter to see analytics.</p>'}
+      </div>
+      <div class="card">
+        <h3>Recent Sessions</h3>
+        ${D.ses.slice(-8).reverse().map(x => `<div class="row mono" style="font-size:13px;padding:5px 0;border-bottom:1px solid var(--ln)"><span>${new Date(x.d).toLocaleDateString(undefined, { day: "numeric", month: "short" })}${x.paused ? " (Saved)" : ""}</span><span><b>${x.sc >= 0 ? "+" + x.sc : x.sc} pts</b></span><span>${x.r}✓ ${x.w}✗ ${x.s}–</span></div>`).join("") || '<p class="sub">No sessions yet.</p>'}
+      </div>
+    </div>
+  `;
+}
+
+/* MORE / CORRECTIONS VIEW */
+const dataBlock = () => `
+  <div class="card">
+    <h3>Import Chapters & Backup</h3>
+    <p class="sub">Import chapter JSON/ZIP files (compatible with previous Prasna rain / Rapid Recall JSONs), or export/restore a backup.</p>
+    <div class="row" style="margin-top:10px">
+      <label class="b p">Import File<input type="file" hidden multiple accept=".json,.zip" onchange="imp(this.files)"></label>
+      <button class="b" onclick="bk()">Export Backup</button>
+    </div>
+  </div>
+`;
+
+const correctionImportBlock = () => `
+  <div class="card">
+    <h3>Import Correction Log</h3>
+    <p class="sub">Apply an Admin Correction Log (.json) to patch only the corrected question, answer, and explanation—your progress & bookmarks stay untouched.</p>
+    <div class="row" style="margin-top:8px">
+      <label class="b ok">Upload Correction JSON<input type="file" hidden multiple accept=".json" onchange="importCorrectionFile(this.files)"></label>
+    </div>
+    <textarea id="corrPaste" rows="3" placeholder="Or paste Correction Log JSON here..." style="margin-top:8px"></textarea>
+    <button class="b sm" style="margin-top:4px" onclick="importCorrectionPaste()">Apply Pasted Correction</button>
+  </div>
+`;
+
+const libRows = () => CH().map(c => `
+  <div class="row" style="padding:7px 0;border-bottom:1px solid var(--ln)">
+    <span><b>${ADMIN ? c.code + " · " : ""}${E(c.subject)}</b> · ${E(c.name)}<small class="sub">${c.qs.length} questions</small></span>
+    ${ADMIN ? `<button class="b xs" style="flex:none" onclick="S.ed=${c.code};V='edit';render()">Edit</button><button class="b xs" style="flex:none" onclick="dl('chapter-${c.code}.json',new Blob([JSON.stringify(pack(D.ch[${c.code}]))]))">Pack</button>` : ""}
+    <button class="b xs" style="flex:none" onclick="del(${c.code},this)">Delete</button>
+  </div>
+`).join("") || '<p class="sub">No chapters.</p>';
+
+function vMore() {
+  if (ADMIN) return vAdminCorrections();
+  return `
+    <h2>More & Settings</h2>
+    <div class="${IS_DESK ? "dgrid2" : ""}">
+      <div>
+        <div class="card tg-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+            <h3 style="margin:0">Contact Admin</h3>
+            <span class="tag ac">@CNS_ANS</span>
+          </div>
+          <p class="sub" style="margin-bottom:12px">Need chapters, help, or want to report an issue? Reach out directly on Telegram.</p>
+          <div style="display:grid;gap:8px">
+            <a class="tg-glow" href="${TG_ADMIN_URL}" target="_blank" rel="noopener noreferrer">${ICONS.tg}<span>Message Admin @CNS_ANS ↗</span></a>
+            <a class="b sm" href="${TG_ERROR_GROUP_URL}" target="_blank" rel="noopener noreferrer">${ICONS.flag}<span>Report Error via @Soumya_talk_bot ↗</span></a>
+          </div>
+        </div>
+        ${IS_ANDROID ? `
+        <div class="card">
+          <div class="row" style="margin:0 0 6px">
+            <h3 style="margin:0">Downloads Folder Sync</h3>
+            <span class="tag ok">AUTO ON EXIT</span>
+          </div>
+          <p class="sub">Chapters are saved as individual <b>chapter-*.json</b> files in <b>Download/PrasnaRain</b> every time you exit, and fetched when practicing.</p>
+          <small class="mono sub" style="margin:6px 0 10px">Folder: ${E(PrasnaSync.getStatus().path)}</small>
+          <div style="display:grid;gap:8px">
+            <div class="row">
+              <button class="b p sm" onclick="PrasnaSync.loadAllFromFolder(false);render()">Fetch from Folder</button>
+              <button class="b sm" onclick="PrasnaSync.saveAll(false)">Save All Now</button>
+            </div>
+            <button class="b sm" onclick="PrasnaSync.pickFolder()">Link Download/PrasnaRain Folder</button>
+          </div>
+        </div>` : ""}
+        ${correctionImportBlock()}
+        <div class="card">
+          <h3>Theme & Reading Style</h3>
+          <div class="row">
+            <button class="b sm" onclick="cycTheme()">${THEME_LABELS[D.set.theme]}</button>
+            <button class="b sm" onclick="ffc()">${FN[D.set.ff]}</button>
+            <button class="b sm" style="flex:none" onclick="fz(-2)">A−</button>
+            <button class="b sm" style="flex:none" onclick="fz(2)">A+</button>
+          </div>
+          <p class="q" style="margin-top:12px">The <span class="blank-pill">_____</span> is the structural and functional unit of life.</p>
+        </div>
+      </div>
+      <div>
+        ${dataBlock()}
+        <div class="card"><h3>My Chapters</h3>${libRows()}</div>
+      </div>
+    </div>
+  `;
+}
+
+function vAdminCorrections() {
+  let pe = S.pendingErr;
+  let editBox = "";
+  if (pe) {
+    let c = D.ch[pe.code], q = c && c.qs.find(x => x.id == pe.id);
+    if (c && q) {
+      editBox = `
+        <div class="card" style="border-color:var(--ac)">
+          <div class="row" style="margin-bottom:6px">
+            <b>Editing: ${E(c.subject)} · ${E(c.name)} · Q${qn(c, q)}</b>
+            <button class="b xs" style="flex:none" onclick="S.pendingErr=null;render()">Cancel</button>
+          </div>
+          ${pe.note ? `<div class="tag wa" style="margin-bottom:8px;white-space:normal">User Note: ${E(pe.note)}</div>` : ""}
+          <small class="sub">Question Type</small>
+          <select id="ae-type" onchange="S.pendingErr.tmpType=this.value;D.ch[${c.code}].qs.find(x=>x.id==${q.id}).type=this.value;render()">
+            <option value="tf" ${q.type === "tf" ? "selected" : ""}>True / False</option>
+            <option value="fib" ${q.type === "fib" ? "selected" : ""}>Fill in the Blank</option>
+          </select>
+          <small class="sub" style="margin-top:6px">Question Text</small>
+          <textarea id="ae-q" rows="3">${E(q.q)}</textarea>
+          <small class="sub" style="margin-top:6px">Correct Answer</small>
+          ${q.type === "tf"
+            ? `<select id="ae-a"><option value="true" ${q.a ? "selected" : ""}>True</option><option value="false" ${q.a ? "" : "selected"}>False</option></select>`
+            : `<input id="ae-a" value="${E(q.a)}">`}
+          <small class="sub" style="margin-top:6px">Explanation</small>
+          <textarea id="ae-exp" rows="3">${E(q.exp || "")}</textarea>
+          <button class="b p" style="width:100%;margin-top:10px" onclick="saveAdminErrorFix()">Update Admin Data & Add to Correction Log</button>
+        </div>
+      `;
+    }
+  }
+
+  let corrChs = [...new Set(D.corrections.map(x => x.code))];
+  let corrSubs = [...new Set(D.corrections.map(x => x.subject))];
+
+  return `
+    <h2>Corrections & Error Logs</h2>
+    <div class="dgrid2">
+      <div>
+        <div class="card">
+          <h3>1. Paste User Error Report (from Telegram)</h3>
+          <p class="sub">Copy the JSON sent by a user via @Soumya_talk_bot, paste it here, edit the question/answer/explanation, and save.</p>
+          <textarea id="adminErrInput" rows="5" class="mono" style="font-size:12px" placeholder='Paste user Error Report JSON here...'></textarea>
+          <button class="b p" style="width:100%;margin-top:6px" onclick="loadAdminErrorLog()">Load Error Report to Edit</button>
+        </div>
+        ${editBox}
+        ${correctionImportBlock()}
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>2. Export Correction Log File (${D.corrections.length})</h3>
+          <p class="sub">Upload chapter-wise or subject-wise correction files for users to import without overwriting their progress.</p>
+          ${D.corrections.length ? `
+            <div style="display:grid;gap:10px;margin-top:10px">
+              <div class="row">
+                <select id="expCorrCh">
+                  ${corrChs.map(cd => `<option value="${cd}">${cd} · ${E(D.ch[cd]?.name || "Chapter " + cd)} (${D.corrections.filter(x => x.code == cd).length})</option>`).join("")}
+                </select>
+                <button class="b sm p" style="flex:none" onclick="exportCorrections('chapter')">Chapter-wise</button>
+              </div>
+              <div class="row">
+                <select id="expCorrSub">
+                  ${corrSubs.map(sb => `<option value="${E(sb)}">${E(sb)} (${D.corrections.filter(x => x.subject === sb).length})</option>`).join("")}
+                </select>
+                <button class="b sm p" style="flex:none" onclick="exportCorrections('subject')">Subject-wise</button>
+              </div>
+              <button class="b sm" onclick="exportCorrections('all')">Export All Corrections (${D.corrections.length})</button>
+            </div>
+          ` : '<p class="mut" style="margin-top:8px">No corrections logged yet. Edit any question via Error Log or inline in Practice to log it here.</p>'}
+        </div>
+
+        <div class="card">
+          <h3>Logged Corrections</h3>
+          ${D.corrections.map(x => `
+            <div class="row" style="padding:7px 0;border-bottom:1px solid var(--ln)">
+              <span><b>${E(x.subject)} · ${E(x.chapter)} · Q${x.qn || x.id}</b><small class="sub">${E(x.q.slice(0, 72))}${x.q.length > 72 ? "…" : ""}</small></span>
+              <button class="b xs" style="flex:none" onclick="removeCorrection(${x.code},${x.id})">×</button>
+            </div>
+          `).join("") || '<p class="sub">Empty.</p>'}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* STUDIO (ADMIN) */
+const PROMPT = `You are an expert teacher preparing NCERT-based practice material (subject: Biology, Class 11 and 12; change the subject if needed). I will send images of true/false and fill-in-the-blank questions from a book. For every question, in the same order as the book:
+1. Copy the question text exactly (fix only obvious typos). Keep blanks as ___.
+2. Set the type: "tf" for true/false, "fib" for fill in the blank.
+3. Give the correct answer. For "tf" use the JSON boolean true or false. For "fib" give the exact word or phrase.
+4. Write a short explanation (2 to 4 sentences) based on the NCERT textbook: why the statement is true or false (state the corrected fact when false), or why the word fits.
+Return ONLY valid JSON, with no markdown fences and no comments, in exactly this format:
+{"subject":"Biology","chapter":"Chapter name","questions":[{"type":"tf","q":"Question text","answer":true,"explanation":"Why."},{"type":"fib","q":"The ___ is the powerhouse of the cell.","answer":"mitochondrion","explanation":"Why."}]}
+If an answer key appears in the images, use it and verify it against NCERT. If a question is unclear, still include it and say so in the explanation. For long chapters, return 50 questions at a time and wait for me to say "continue".`;
+
+function vStudio() {
+  let nx = Math.max(0, ...Object.keys(D.ch).map(Number)) + 1;
+  return `
+    <h2>Admin Studio</h2>
+    <div class="dgrid2">
+      <div>
+        <div class="card">
+          <h3>1. Get Questions as JSON</h3>
+          <p class="sub">Give this prompt to an AI along with your question images.</p>
+          <textarea id="pr" readonly rows="6">${E(PROMPT)}</textarea>
+          <button class="b sm" onclick="copyText(PROMPT,'Prompt copied')">Copy Prompt</button>
+        </div>
+        <div class="card">
+          <h3>2. Add a Chapter</h3>
+          <textarea id="raw" rows="5" placeholder="Paste the JSON here"></textarea>
+          <label class="b sm" style="margin:6px 0">Choose JSON file<input type="file" hidden accept=".json" onchange="rf(this.files[0])"></label>
+          <input id="sub" list="sl" placeholder="Subject">
+          <datalist id="sl">${[...new Set(CH().map(c => c.subject))].map(s => `<option value="${E(s)}">`).join("")}</datalist>
+          <input id="nm" placeholder="Chapter name">
+          <input id="cd" type="number" value="${nx}">
+          <small class="sub">Chapter code (hidden from students). Reusing a code adds questions as a new set.</small>
+          <button class="b p" style="width:100%;margin-top:10px" onclick="addc()">Add to Library</button>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="row" style="margin-bottom:8px">
+            <h3 style="margin:0">3. Library (${CH().length})</h3>
+            <button class="b xs" style="flex:none" onclick="loadDemo()">Load Demo Chapters</button>
+          </div>
+          ${libRows()}
+          <button class="b p" style="width:100%;margin-top:12px" onclick="expAll()">Export All Chapters (ZIP)</button>
+        </div>
+        ${dataBlock()}
+      </div>
+    </div>
+  `;
+}
+
+async function rf(f) {
+  if (!f) return;
+  let t = await f.text();
+  $("#raw").value = t;
+  try { let j = JSON.parse(t); $("#sub").value = j.subject || ""; $("#nm").value = j.chapter || j.title || ""; }
+  catch (e) { toast("That file is not valid JSON"); }
+}
+function addc() {
+  let j; try { j = JSON.parse($("#raw").value); } catch (e) { return toast("That is not valid JSON"); }
+  let qq = j.questions; if (!Array.isArray(qq) || !qq.length) return toast('No "questions" list found');
+  let code = +$("#cd").value; if (!code) return toast("Enter a chapter code");
+  let c = D.ch[code], first = !c;
+  if (!c) c = D.ch[code] = { code, subject: $("#sub").value.trim() || j.subject || "Biology", name: $("#nm").value.trim() || j.chapter || j.title || "Chapter " + code, qs: [] };
+  let part = first ? "Main set" : "Added set " + parts(c).length, id = Math.max(0, ...c.qs.map(q => q.id));
+  qq.forEach(x => {
+    let t = String(x.type || "").toLowerCase();
+    let tf = t === "tf" || typeof x.answer === "boolean";
+    c.qs.push({ id: ++id, part, type: tf ? "tf" : "fib", q: String(x.q || x.question || ""), a: tf ? (x.answer === true || /^t/i.test(String(x.answer))) : String(x.answer ?? ""), exp: String(x.explanation || "") });
+  });
+  save(); toast(qq.length + " questions added to " + c.name); render();
+}
+function vEdit() {
+  let c = D.ch[S.ed]; if (!c) { V = "studio"; return vStudio(); }
+  return `
+    <div class="row" style="margin-bottom:10px"><button class="b sm" style="flex:none" onclick="V='studio';render()">‹ Back to Studio</button></div>
+    <div class="card dgrid2">
+      <div><small class="sub">Chapter Name</small><input value="${E(c.name)}" onchange="D.ch[${c.code}].name=this.value;save()"></div>
+      <div><small class="sub">Subject</small><input value="${E(c.subject)}" onchange="D.ch[${c.code}].subject=this.value;save()"></div>
+    </div>
+    <div class="dgrid2">
+      ${c.qs.map(q => `
+        <div class="card">
+          <div class="row">
+            <small class="sub">${E(q.part)} · Q${qn(c, q)}</small>
+            <select style="flex:none;width:96px" onchange="eq(${c.code},${q.id},'type',this.value)"><option value="tf" ${q.type == "tf" ? "selected" : ""}>T/F</option><option value="fib" ${q.type == "fib" ? "selected" : ""}>Blank</option></select>
+            <button class="b xs" style="flex:none" onclick="dq(${c.code},${q.id},this)">Delete</button>
+          </div>
+          <textarea rows="3" onchange="eq(${c.code},${q.id},'q',this.value)">${E(q.q)}</textarea>
+          ${q.type == "tf" ? `<select onchange="eq(${c.code},${q.id},'a',this.value)"><option value="true" ${q.a ? "selected" : ""}>True</option><option value="false" ${q.a ? "" : "selected"}>False</option></select>` : `<input value="${E(q.a)}" onchange="eq(${c.code},${q.id},'a',this.value)">`}
+          <textarea rows="3" onchange="eq(${c.code},${q.id},'exp',this.value)">${E(q.exp)}</textarea>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+function eq(c, id, f, v) {
+  let ch = D.ch[c], q = ch.qs.find(x => x.id == id);
+  if (f == "type") { q.type = v; q.a = v == "tf" ? true : String(q.a); recordCorrection(ch, q); save(); return render(); }
+  q[f] = f == "a" && q.type == "tf" ? v == "true" : v;
+  recordCorrection(ch, q);
+  save();
+}
+function dq(c, id, el) {
+  if (el.dataset.a != "1") { el.dataset.a = 1; el.textContent = "Tap again"; setTimeout(() => { el.dataset.a = 0; el.textContent = "Delete"; }, 3000); return; }
+  D.ch[c].qs = D.ch[c].qs.filter(q => q.id != id);
+  delete D.st[c + "." + id]; save(); render();
+}
+
+
+/* =========================================================
+   ANDROID NATIVE BRIDGE (Download/PrasnaRain Folder Sync)
+   ========================================================= */
+const IS_ANDROID = typeof window.PrasnaAndroid === "object" && window.PrasnaAndroid !== null;
+
+function nativeVibrate(pattern) {
+  if (IS_ANDROID && typeof window.PrasnaAndroid.vibrate === "function") {
+    try {
+      let ms = Array.isArray(pattern) ? pattern.reduce((a, b) => a + b, 0) : (Number(pattern) || 12);
+      window.PrasnaAndroid.vibrate(Math.min(120, Math.max(8, ms)));
+      return true;
+    } catch (e) {}
+  }
+  return false;
+}
+
+const PrasnaSync = {
+  saving: false,
+  getStatus() {
+    if (!IS_ANDROID) return { linked: false, path: "Browser Storage" };
+    try { return JSON.parse(window.PrasnaAndroid.getFolderStatus()); }
+    catch (e) { return { linked: false, path: "Download/PrasnaRain" }; }
+  },
+  pickFolder() {
+    if (!IS_ANDROID) return toast("Available inside Android app");
+    try { window.PrasnaAndroid.pickFolder(); } catch (e) { toast("Could not open folder picker"); }
+  },
+  onFolderLinked() {
+    toast("Linked Download/PrasnaRain folder!");
+    this.loadAllFromFolder(false);
+    this.saveAll(true);
+    render();
+  },
+  saveChapter(c) {
+    if (!IS_ANDROID || !c) return false;
+    try {
+      return !!window.PrasnaAndroid.saveFile("chapter-" + c.code + ".json", JSON.stringify(pack(c), null, 2));
+    } catch (e) { return false; }
+  },
+  saveAll(silent = true) {
+    if (!IS_ANDROID || this.saving) return 0;
+    this.saving = true;
+    let count = 0;
+    try {
+      CH().forEach(c => { if (this.saveChapter(c)) count++; });
+      const prog = { app: "Prasna rain", version: 1, updatedAt: Date.now(), st: D.st, ses: D.ses, paused: D.paused, set: D.set };
+      window.PrasnaAndroid.saveFile("progress.json", JSON.stringify(prog));
+      if (!silent) toast(`Saved ${count} chapter(s) to Download/PrasnaRain`);
+    } catch (e) {
+      if (!silent) toast("Folder save error: " + e.message);
+    } finally {
+      this.saving = false;
+    }
+    return count;
+  },
+  fetchChapter(code) {
+    if (!IS_ANDROID) return false;
+    try {
+      const raw = window.PrasnaAndroid.readFile("chapter-" + code + ".json");
+      if (!raw || !raw.trim()) return false;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.pack && Array.isArray(parsed.qs)) {
+        mergePack(parsed);
+        save();
+        return true;
+      } else if (parsed && Array.isArray(parsed.questions)) {
+        ingest(parsed);
+        save();
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  },
+  loadAllFromFolder(silent = true) {
+    if (!IS_ANDROID) return 0;
+    let loaded = 0;
+    try {
+      const listRaw = window.PrasnaAndroid.listJsonFiles();
+      const files = JSON.parse(listRaw || "[]");
+      files.forEach(fn => {
+        if (!/\.json$/i.test(fn)) return;
+        try {
+          const txt = window.PrasnaAndroid.readFile(fn);
+          if (!txt || !txt.trim()) return;
+          const j = JSON.parse(txt);
+          if (fn.toLowerCase() === "progress.json") {
+            if (j && j.st && (!Object.keys(D.st).length || (j.updatedAt && j.updatedAt > (D._lastSync || 0)))) {
+              D.st = Object.assign({}, D.st, j.st);
+              if (Array.isArray(j.ses) && j.ses.length > D.ses.length) D.ses = j.ses;
+              if (Array.isArray(j.paused) && j.paused.length > D.paused.length) D.paused = j.paused;
+              D._lastSync = j.updatedAt || Date.now();
+            }
+          } else if (j.correctionLog) {
+            applyCorrectionLog(j);
+          } else if (j.pack || Array.isArray(j.questions)) {
+            loaded += ingest(j);
+          }
+        } catch (err) {}
+      });
+      if (loaded > 0) save();
+      if (!silent) toast(loaded ? `Synced ${loaded} chapter(s) from Download/PrasnaRain` : "Folder synced (up to date)");
+    } catch (e) {
+      if (!silent) toast("Sync error: " + e.message);
+    }
+    return loaded;
+  }
+};
+window.PrasnaSync = PrasnaSync;
+
+window.PrasnaNav = {
+  handleBack() {
+    if ($("#modal").classList.contains("open")) { closeModal(); return "handled"; }
+    if (S.palModal) { S.palModal = false; render(); return "handled"; }
+    if (V === "setup") { V = "home"; render(); return "handled"; }
+    if (V === "quiz") { pauseForToday(); return "handled"; }
+    if (V !== "home") { V = "home"; render(); return "handled"; }
+    PrasnaSync.saveAll(true);
+    return "exit";
+  }
+};
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") PrasnaSync.saveAll(true);
+});
+window.addEventListener("pagehide", () => PrasnaSync.saveAll(true));
+
+if (IS_ANDROID) { PrasnaSync.loadAllFromFolder(true); }
+render();
+</script>
+</body>
+</html>
